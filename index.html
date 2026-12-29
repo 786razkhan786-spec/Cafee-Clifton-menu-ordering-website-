@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAFEE CLIFTON — Authentic Karachi Style Bun Kabab in Lahore</title>
+  <meta name="description" content="CAFEE CLIFTON — Authentic Karachi Style Bun Kabab & Tarkari Kachori in Raja Center, Gulberg II, Lahore. Order Dine-In, Takeaway, or Home Delivery (Via Bykea) directly on WhatsApp." />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <meta property="og:title" content="CAFEE CLIFTON — Authentic Karachi Style Bun Kabab in Lahore" />
+  <meta property="og:description" content="Order Dine-In (Table/Token #), Takeaway, or Home Delivery (Via Bykea) directly on WhatsApp." />
+  <meta property="og:image" content="assets/images/logo.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Noto+Sans+Arabic:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0E0B09',
+            espresso: '#18120E',
+            charcoal: '#241B15',
+            bone: '#FAF6F0',
+            clifton: {
+              50: '#FFF4EB',
+              100: '#FFE3CC',
+              400: '#FF8533',
+              500: '#FF6400',
+              600: '#E05500',
+              700: '#B84300'
+            },
+            amberfire: '#FFB020',
+            whatsapp: {
+              500: '#25D366',
+              600: '#16A34A',
+              700: '#15803D'
+            }
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Arabic", system-ui, sans-serif;
+      background-color: #FAF6F0;
+      color: #18120E;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: "Bricolage Grotesque", "Noto Sans Arabic", system-ui, sans-serif;
+    }
+    .ltr-nums {
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+
+    /* Top Scroll Progress Indicator */
+    #scrollProgress {
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Editorial Dark Hero with Ambient Glow & Subtle Grain */
+    .hero-stage {
+      background:
+        radial-gradient(ellipse 65% 55% at 78% 35%, rgba(255, 100, 0, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 45% at 15% 80%, rgba(255, 176, 32, 0.14) 0%, transparent 60%),
+        linear-gradient(155deg, #0E0B09 0%, #1C130D 52%, #0E0B09 100%);
+    }
+    .hero-grid-pattern {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Motion Graphics Keyframes (GPU-only transform + opacity) */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0px, 0) rotate(-1.5deg); }
+      50% { transform: translate3d(0, -10px, 0) rotate(0.5deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate3d(0, 0px, 0) rotate(2deg); }
+      50% { transform: translate3d(0, 9px, 0) rotate(-0.5deg); }
+    }
+    @keyframes badgeFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+    @keyframes marqueeTrack {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.52); }
+      70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    @keyframes cartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    .anim-hero-1 { animation: heroFadeUp 650ms var(--ease-out-expo) 60ms both; }
+    .anim-hero-2 { animation: heroFadeUp 700ms var(--ease-out-expo) 150ms both; }
+    .anim-hero-3 { animation: heroFadeUp 700ms var(--ease-out-expo) 240ms both; }
+    .anim-hero-4 { animation: heroFadeUp 750ms var(--ease-out-expo) 330ms both; }
+
+    .float-card-a { animation: floatSlow 6.5s ease-in-out infinite; will-change: transform; }
+    .float-card-b { animation: floatReverse 7.2s ease-in-out infinite; will-change: transform; }
+    .float-badge { animation: badgeFloat 4.2s ease-in-out infinite; will-change: transform; }
+
+    .marquee-inner {
+      display: flex;
+      width: max-content;
+      animation: marqueeTrack 26s linear infinite;
+      will-change: transform;
+    }
+    .marquee-wrap:hover .marquee-inner {
+      animation-play-state: paused;
+    }
+
+    .pulse-ring {
+      animation: pulseRing 2.2s infinite;
+    }
+    .cart-pop {
+      animation: cartPop 320ms var(--ease-spring);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 550ms var(--ease-out-expo), transform 550ms var(--ease-out-expo);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Interactive Cards */
+    .mode-card {
+      transition: transform 200ms var(--ease-spring), border-color 180ms ease-out, box-shadow 200ms ease-out, background-color 180ms ease-out;
+    }
+    .mode-card:hover {
+      transform: translate3d(0, -3px, 0);
+    }
+    .menu-card {
+      transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo), border-color 200ms ease-out;
+    }
+    .menu-card:hover {
+      transform: translate3d(0, -5px, 0);
+      box-shadow: 0 22px 42px -16px rgba(14, 11, 9, 0.22);
+      border-color: rgba(255, 100, 0, 0.45);
+    }
+    .menu-card img {
+      transition: transform 420ms var(--ease-out-expo);
+    }
+    .menu-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .btn-magnetic {
+      transition: transform 160ms var(--ease-spring), background-color 160ms ease-out, box-shadow 180ms ease-out;
+    }
+    .btn-magnetic:hover {
+      transform: translate3d(0, -2px, 0);
+    }
+    .btn-magnetic:active {
+      transform: scale(0.97);
+    }
+
+    .drawer-panel {
+      transition: transform 280ms var(--ease-out-expo);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    .leaflet-pane, .leaflet-top, .leaflet-bottom {
+      z-index: 10 !important;
+    }
+  </style>
+</head>
+<body class="bg-bone text-espresso antialiased selection:bg-clifton-500 selection:text-white">
+
+  <!-- Scroll Progress Bar -->
+  <div class="fixed top-0 inset-x-0 z-50 h-1 bg-transparent pointer-events-none">
+    <div id="scrollProgress" class="h-full bg-gradient-to-r from-clifton-500 via-amberfire to-whatsapp-500"></div>
+  </div>
+
+  <!-- Glass Sticky Navigation -->
+  <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-lg border-b border-white/10 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-3 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-clifton-500 rounded-xl">
+        <div class="w-11 h-11 rounded-xl overflow-hidden bg-white p-0.5 shadow-md ring-2 ring-clifton-500/50 shrink-0">
+          <img src="assets/images/logo.jpg" alt="Cafee Clifton Logo" class="w-full h-full object-cover rounded-lg" />
+        </div>
+        <div class="truncate">
+          <div id="navBrandName" class="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none text-white truncate">CAFEE CLIFTON</div>
+          <div data-i18n="brandTagline" class="text-[11px] text-clifton-400 font-semibold leading-tight mt-0.5 truncate">The Authentic Taste of Karachi now in Lahore</div>
+        </div>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-300">
+        <a href="#order-modes" data-i18n="navModes" class="hover:text-clifton-400 transition-colors">Order Mode</a>
+        <a href="#menu" data-i18n="navMenu" class="hover:text-clifton-400 transition-colors">Menu</a>
+        <a href="#location" data-i18n="navLocation" class="hover:text-clifton-400 transition-colors">Google Maps</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="langToggleBtn" type="button" class="h-10 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-clifton-500" aria-label="Switch Language">
+          اردو
+        </button>
+
+        <button id="openSettingsBtn" type="button" class="h-10 w-10 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-clifton-500" title="Kitchen Settings" aria-label="Kitchen Settings">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+
+        <button id="openCartBtn" type="button" class="btn-magnetic relative h-10 px-4 rounded-xl bg-clifton-500 hover:bg-clifton-600 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-clifton-500/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span data-i18n="cartBtn" class="hidden sm:inline">Order Bag</span>
+          <span id="navCartCount" class="ltr-nums font-mono min-w-[22px] h-[22px] px-1.5 rounded-full bg-obsidian text-amberfire text-xs font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Creative Motion Hero Stage -->
+    <section class="hero-stage text-white relative overflow-hidden">
+      <div class="hero-grid-pattern absolute inset-0 pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-7">
+            <div class="anim-hero-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs font-bold text-amberfire mb-6">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-whatsapp-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-whatsapp-500"></span>
+              </span>
+              <span data-i18n="heroBadge">LIVE WHATSAPP ORDERING • RAJA CENTER, GULBERG II LAHORE</span>
+            </div>
+
+            <h1 data-i18n="heroTitle" class="anim-hero-2 font-display text-4xl sm:text-6xl font-extrabold leading-[1.06] tracking-tight mb-5">
+              Karachi's Iconic <span class="text-transparent bg-clip-text bg-gradient-to-r from-clifton-400 via-amberfire to-clifton-500">Bun Kabab</span>, Now Sizzling in Lahore.
+            </h1>
+
+            <p data-i18n="heroSubtitle" class="anim-hero-3 text-base sm:text-lg text-stone-300 leading-relaxed mb-8 max-w-xl">
+              Enter your Table or Token number for Dine-In, pick a time for Takeaway, or drop your address for Home Delivery — your order lands straight on Cafee Clifton's WhatsApp in one tap.
+            </p>
+
+            <div class="anim-hero-4 flex flex-wrap items-center gap-3 mb-8">
+              <a href="#order-modes" class="btn-magnetic h-13 py-3.5 px-6 rounded-xl bg-clifton-500 hover:bg-clifton-600 text-white font-extrabold text-sm sm:text-base inline-flex items-center gap-2 shadow-xl shadow-clifton-500/30">
+                <i data-lucide="flame" class="w-4 h-4"></i>
+                <span data-i18n="heroPrimaryCta">Start Your Order</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+              <a id="heroWhatsappBtn" href="https://wa.me/923016376555" target="_blank" rel="noopener noreferrer" class="btn-magnetic py-3.5 px-5 rounded-xl bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold text-sm sm:text-base inline-flex items-center gap-2 shadow-xl shadow-whatsapp-600/25">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span data-i18n="heroWhatsappCta">Direct WhatsApp</span>
+              </a>
+              <a href="#location" class="btn-magnetic py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base inline-flex items-center gap-2 backdrop-blur-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-amberfire"></i>
+                <span data-i18n="heroMapsCta">Google Maps</span>
+              </a>
+            </div>
+
+            <!-- Quick Proof Stats -->
+            <div class="anim-hero-4 grid grid-cols-3 gap-4 max-w-md pt-5 border-t border-white/10">
+              <div>
+                <div class="font-mono text-lg sm:text-xl font-bold text-amberfire">Rs. 170</div>
+                <div data-i18n="statStarting" class="text-[11px] text-stone-400 font-medium">Bun Kabab From</div>
+              </div>
+              <div>
+                <div class="font-mono text-lg sm:text-xl font-bold text-white">3 Modes</div>
+                <div data-i18n="statModes" class="text-[11px] text-stone-400 font-medium">Dine • Pickup • Delivery</div>
+              </div>
+              <div>
+                <div class="font-mono text-lg sm:text-xl font-bold text-whatsapp-500">1-Tap</div>
+                <div data-i18n="statWa" class="text-[11px] text-stone-400 font-medium">WhatsApp Dispatch</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Floating Motion Graphic Visual Composition -->
+          <div class="lg:col-span-5 relative" id="heroParallaxStage">
+            <div class="relative grid grid-cols-12 gap-3.5 items-center">
+              <!-- Main Tall Floating Card -->
+              <div class="col-span-7 float-card-a">
+                <div class="relative rounded-3xl overflow-hidden border-2 border-clifton-500/50 shadow-2xl shadow-black/60 aspect-[3/4]">
+                  <img src="assets/images/chicken-daal-bun-kabab.jpg" alt="Chicken Daal Bun Kabab" class="w-full h-full object-cover" />
+                  <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-clifton-500 text-[10px] font-extrabold uppercase tracking-wider text-white mb-1">Bestseller</span>
+                    <div class="font-display font-bold text-sm text-white">Chicken Daal Bun Kabab</div>
+                    <div class="font-mono text-xs text-amberfire font-bold">Rs. 200/-</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stacked Floating Cards -->
+              <div class="col-span-5 flex flex-col gap-3.5">
+                <div class="float-card-b rounded-2xl overflow-hidden border border-white/20 shadow-2xl aspect-square relative">
+                  <img src="assets/images/beef-daal-bun-kabab.jpg" alt="Beef Daal Bun Kabab" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-2 inset-x-2 bg-obsidian/85 backdrop-blur-xs rounded-lg px-2.5 py-1 border border-white/10">
+                    <div class="text-[11px] font-bold text-white truncate">Beef Daal</div>
+                    <div class="font-mono text-[11px] font-bold text-amberfire">Rs. 220/-</div>
+                  </div>
+                </div>
+
+                <div class="float-card-a rounded-2xl overflow-hidden border border-white/20 shadow-2xl aspect-square relative">
+                  <img src="assets/images/tarkari-kachori.jpg" alt="Tarkari Kachori" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-2 inset-x-2 bg-obsidian/85 backdrop-blur-xs rounded-lg px-2.5 py-1 border border-white/10">
+                    <div class="text-[11px] font-bold text-white truncate">Tarkari Kachori</div>
+                    <div class="font-mono text-[11px] font-bold text-amberfire">Rs. 50/pc</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Stamp Badge -->
+              <div class="float-badge hidden sm:flex absolute -bottom-5 start-1/2 -translate-x-1/2 items-center gap-2.5 px-4 py-2 rounded-2xl bg-white text-espresso shadow-2xl border border-clifton-100">
+                <span class="w-8 h-8 rounded-xl bg-whatsapp-600 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="zap" class="w-4 h-4"></i>
+                </span>
+                <div class="leading-tight">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-clifton-600">Instant Kitchen Ping</div>
+                  <div class="text-xs font-bold text-espresso ltr-nums">WhatsApp 0301-6376555</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Infinite Marquee Strip -->
+      <div class="marquee-wrap bg-clifton-500 text-obsidian py-3 border-y border-clifton-400/50 overflow-hidden select-none">
+        <div class="marquee-inner font-display font-extrabold text-xs sm:text-sm uppercase tracking-widest">
+          <span class="px-6">★ KARACHI STYLE BUN KABAB</span>
+          <span class="px-6">★ ENTER TABLE OR TOKEN # → WHATSAPP</span>
+          <span class="px-6">★ TAKEAWAY FAST PICKUP</span>
+          <span class="px-6">★ LAHORE HOME DELIVERY</span>
+          <span class="px-6">★ SHOP G-220 RAJA CENTER GULBERG II</span>
+          <span class="px-6">★ ALOO • DAAL • CHICKEN • BEEF • KACHORI</span>
+          <span class="px-6">★ KARACHI STYLE BUN KABAB</span>
+          <span class="px-6">★ ENTER TABLE OR TOKEN # → WHATSAPP</span>
+          <span class="px-6">★ TAKEAWAY FAST PICKUP</span>
+          <span class="px-6">★ LAHORE HOME DELIVERY</span>
+          <span class="px-6">★ SHOP G-220 RAJA CENTER GULBERG II</span>
+          <span class="px-6">★ ALOO • DAAL • CHICKEN • BEEF • KACHORI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Mode Order Selector Card -->
+    <section id="order-modes" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+      <div class="reveal bg-white rounded-3xl shadow-xl shadow-stone-900/5 border border-stone-200/90 p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-clifton-600" data-i18n="stepOneLabel">Step 01 — Order Dispatch</span>
+            <h2 data-i18n="modeHeading" class="font-display text-2xl sm:text-3xl font-extrabold text-espresso mt-0.5">Choose How You're Ordering</h2>
+          </div>
+          <span id="activeModeBadge" class="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-2 rounded-full bg-clifton-50 text-clifton-700 text-xs font-extrabold border border-clifton-200">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-clifton-500"></i>
+            <span id="activeModeBadgeText">Dine-In (Table / Token #)</span>
+          </span>
+        </div>
+
+        <!-- 3 Interactive Mode Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6" role="tablist" aria-label="Order Modes">
+          <!-- Dine-In -->
+          <button type="button" data-mode="dinein" role="tab" aria-selected="true" class="mode-card text-start p-4 sm:p-5 rounded-2xl border-2 border-clifton-500 bg-clifton-50/70 flex items-start gap-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-clifton-500">
+            <div class="w-12 h-12 rounded-2xl bg-clifton-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-clifton-500/25">
+              <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div data-i18n="modeDineInTitle" class="font-display font-extrabold text-espresso text-lg leading-tight">Dine-In</div>
+              <div data-i18n="modeDineInDesc" class="text-xs text-stone-600 mt-1 leading-relaxed">Enter your Table # or Token # and fire the order straight to kitchen WhatsApp.</div>
+            </div>
+          </button>
+
+          <!-- Takeaway -->
+          <button type="button" data-mode="takeaway" role="tab" aria-selected="false" class="mode-card text-start p-4 sm:p-5 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 flex items-start gap-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-clifton-500">
+            <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-700 flex items-center justify-center shrink-0">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div data-i18n="modeTakeawayTitle" class="font-display font-extrabold text-espresso text-lg leading-tight">Takeaway</div>
+              <div data-i18n="modeTakeawayDesc" class="text-xs text-stone-600 mt-1 leading-relaxed">Pick your arrival time — we'll pack it fresh and hot via WhatsApp order.</div>
+            </div>
+          </button>
+
+          <!-- Home Delivery -->
+          <button type="button" data-mode="delivery" role="tab" aria-selected="false" class="mode-card text-start p-4 sm:p-5 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 flex items-start gap-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-clifton-500">
+            <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-700 flex items-center justify-center shrink-0">
+              <i data-lucide="bike" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div data-i18n="modeDeliveryTitle" class="font-display font-extrabold text-espresso text-lg leading-tight">Home Delivery</div>
+              <div data-i18n="modeDeliveryDesc" class="text-xs text-stone-600 mt-1 leading-relaxed">Delivered via Bykea — add your Lahore address & optional Google Maps pin.</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Mode-Specific Live Input Bar -->
+        <div id="quickModeFields" class="bg-bone rounded-2xl p-4 sm:p-5 border border-clifton-100">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Live Selected Menu Items & Instant WhatsApp Order Box -->
+        <div id="orderModesCartSummary" class="mt-4 bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/90 shadow-2xs">
+          <!-- Rendered dynamically with selected menu items, quick-add & direct WhatsApp button -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Menu Showcase -->
+    <section id="menu" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+        <div>
+          <span data-i18n="menuEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-clifton-600">Step 02 — Authentic Menu</span>
+          <h2 data-i18n="menuHeading" class="font-display text-3xl sm:text-4xl font-extrabold text-espresso mt-1">Karachi Style Bun Kabab & More</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="viewMenuCardBtn" type="button" class="btn-magnetic h-11 px-4 rounded-xl bg-espresso hover:bg-charcoal text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-sm">
+            <i data-lucide="image" class="w-4 h-4 text-amberfire"></i>
+            <span data-i18n="viewMenuCardBtn">Original Menu Card</span>
+          </button>
+
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"></i>
+            <input id="menuSearchInput" type="search" placeholder="Search bun kabab, kachori, drinks..." class="w-full h-11 ps-10 pe-4 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-clifton-500 focus:ring-2 focus:ring-clifton-500/20" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryTabs" class="reveal flex items-center gap-2 overflow-x-auto pb-3 mb-7"></div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <div id="menuEmptyState" class="hidden text-center py-14 bg-white rounded-3xl border border-stone-200">
+        <i data-lucide="search-x" class="w-10 h-10 text-stone-400 mx-auto mb-3"></i>
+        <p data-i18n="noResults" class="text-stone-600 font-bold">No dishes matched your search.</p>
+      </div>
+    </section>
+
+    <!-- Google Maps & Live Location Section -->
+    <section id="location" class="bg-obsidian text-white py-16 sm:py-20 border-t border-white/10 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Info Panel -->
+          <div class="lg:col-span-5 flex flex-col justify-between bg-charcoal/90 rounded-3xl p-6 sm:p-7 border border-white/10 shadow-2xl">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-clifton-500/20 text-clifton-400 text-xs font-extrabold uppercase tracking-wider mb-4">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <span data-i18n="locBadge">Google Maps Connected</span>
+              </div>
+              <h2 data-i18n="locHeading" class="font-display text-3xl font-extrabold mb-3">Find Cafee Clifton</h2>
+              <p data-i18n="locDesc" class="text-sm text-stone-300 leading-relaxed mb-6">
+                Visit us at Raja Center, Gulberg II, Lahore for sizzling Dine-In or fast Takeaway, or tap WhatsApp to order directly to your table or doorstep.
+              </p>
+
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-clifton-400">
+                    <i data-lucide="navigation" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div data-i18n="addressLabel" class="text-xs text-stone-400 font-bold uppercase tracking-wider">Branch Address</div>
+                    <div id="branchAddressText" class="text-white font-semibold mt-0.5">Shop No. G-220, Raja Center, Gulberg II, Lahore</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-whatsapp-500">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div data-i18n="whatsappLabel" class="text-xs text-stone-400 font-bold uppercase tracking-wider">WhatsApp Order Line</div>
+                    <div id="branchPhoneText" class="ltr-nums font-mono text-white font-bold mt-0.5">0301-6376555</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a id="googleMapsDirBtn" href="https://www.google.com/maps/dir/?api=1&destination=Cafee+Clifton+Raja+Center+Gulberg+II+Lahore" target="_blank" rel="noopener noreferrer" class="btn-magnetic h-12 px-4 rounded-xl bg-clifton-500 hover:bg-clifton-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-clifton-500/20">
+                  <i data-lucide="map" class="w-4 h-4"></i>
+                  <span data-i18n="getDirectionsBtn">Get Directions</span>
+                </a>
+                <a id="locationWhatsappBtn" href="https://wa.me/923016376555" target="_blank" rel="noopener noreferrer" class="btn-magnetic h-12 px-4 rounded-xl bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-whatsapp-600/20">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span data-i18n="chatWhatsappBtn">WhatsApp Chat</span>
+                </a>
+              </div>
+              <button id="copyAddressBtn" type="button" class="w-full h-10 rounded-xl bg-white/10 hover:bg-white/15 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span data-i18n="copyAddressBtn">Copy Branch Address</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Map Container -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-stone-900 flex-1 flex flex-col">
+              <div id="kitchenMap" style="height: 380px; width: 100%;"></div>
+              <div class="p-3.5 bg-charcoal border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-300">
+                <span class="flex items-center gap-2 font-medium">
+                  <i data-lucide="map-pinned" class="w-4 h-4 text-clifton-400"></i>
+                  <span id="mapCoordsLabel" class="ltr-nums">Raja Center, Gulberg II, Lahore</span>
+                </span>
+                <a id="openGoogleMapsLink" href="https://www.google.com/maps/search/?api=1&query=Cafee+Clifton+Shop+G-220+Raja+Center+Gulberg+II+Lahore" target="_blank" rel="noopener noreferrer" class="text-amberfire hover:text-amber-200 font-bold inline-flex items-center gap-1.5">
+                  <span data-i18n="openInGoogleMaps">Open in Google Maps</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-espresso text-stone-400 py-7 border-t border-white/10 pb-24 sm:pb-7">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div id="footerBrandText">© 2026 CAFEE CLIFTON — Shop No. G-220, Raja Center, Gulberg II, Lahore</div>
+      <div class="flex items-center gap-4">
+        <button id="footerSettingsBtn" type="button" class="text-stone-300 hover:text-white underline underline-offset-4 font-semibold" data-i18n="footerSettings">WhatsApp / Map Settings</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Order Bar -->
+  <div id="mobileCartBar" class="fixed bottom-0 inset-x-0 z-30 p-3 bg-obsidian/95 backdrop-blur-md border-t border-white/10 text-white shadow-2xl hidden">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-xs text-stone-300 font-semibold">
+          <span id="mobileBarCount" class="ltr-nums font-mono font-bold text-amberfire">0</span>
+          <span data-i18n="itemsWord">items</span> • <span id="mobileBarMode" class="text-white">Dine-In</span>
+        </div>
+        <div id="mobileBarTotal" class="ltr-nums font-mono text-base font-bold text-white">Rs. 0</div>
+      </div>
+      <button id="mobileBarOpenCartBtn" type="button" class="btn-magnetic h-11 px-5 rounded-xl bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-extrabold text-sm flex items-center gap-2 shadow-lg">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span data-i18n="proceedOrderBtn">Checkout on WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Direct WhatsApp Button -->
+  <a id="floatingWhatsappBtn" href="https://wa.me/923016376555" target="_blank" rel="noopener noreferrer" aria-label="Direct WhatsApp Chat" class="pulse-ring fixed bottom-20 sm:bottom-6 end-5 z-30 h-14 px-4 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-extrabold shadow-2xl flex items-center gap-2.5 transition-transform hover:scale-105">
+    <i data-lucide="message-circle" class="w-6 h-6 shrink-0"></i>
+    <span data-i18n="floatingWaText" class="hidden sm:inline text-sm">WhatsApp</span>
+  </a>
+
+  <!-- Slide-Over Cart & Checkout Drawer -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 z-40 bg-black/65 backdrop-blur-xs hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" aria-label="Order Cart" class="drawer-panel fixed top-0 bottom-0 end-0 z-50 w-full max-w-md bg-white shadow-2xl flex flex-col translate-x-full hidden">
+    <div class="p-4 sm:p-5 border-b border-stone-200 flex items-center justify-between bg-bone">
+      <div>
+        <h3 data-i18n="drawerTitle" class="font-display text-xl font-extrabold text-espresso">Your Order</h3>
+        <p id="drawerModeSubtitle" class="text-xs text-clifton-600 font-bold mt-0.5">Dine-In (Table / Token #)</p>
+      </div>
+      <button id="closeCartBtn" type="button" class="w-10 h-10 rounded-xl bg-stone-200/70 hover:bg-stone-200 flex items-center justify-center text-stone-700" aria-label="Close Cart">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="px-4 pt-3 pb-2 border-b border-stone-100 bg-white">
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-stone-100 text-xs font-bold">
+        <button type="button" data-drawer-mode="dinein" class="drawer-mode-btn py-2 rounded-lg transition-colors">Dine-In</button>
+        <button type="button" data-drawer-mode="takeaway" class="drawer-mode-btn py-2 rounded-lg transition-colors">Takeaway</button>
+        <button type="button" data-drawer-mode="delivery" class="drawer-mode-btn py-2 rounded-lg transition-colors">Delivery</button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+      <div id="cartItemsContainer" class="space-y-3"></div>
+      <div id="drawerCheckoutForm" class="bg-bone rounded-2xl p-4 border border-clifton-100 space-y-3"></div>
+
+      <div id="billSummaryBox" class="bg-stone-50 rounded-2xl p-4 border border-stone-200 space-y-2 text-sm">
+        <div class="flex justify-between text-stone-600">
+          <span data-i18n="subtotalLabel">Subtotal</span>
+          <span id="billSubtotal" class="ltr-nums font-mono font-bold">Rs. 0</span>
+        </div>
+        <div id="deliveryFeeRow" class="flex justify-between text-stone-600 hidden">
+          <span data-i18n="deliveryFeeLabel">Delivery Partner</span>
+          <span id="billDeliveryFee" class="font-bold text-whatsapp-700">Via Bykea</span>
+        </div>
+        <div class="border-t border-stone-200 pt-2.5 flex justify-between text-base font-extrabold text-espresso">
+          <span data-i18n="grandTotalLabel">Grand Total</span>
+          <span id="billGrandTotal" class="ltr-nums font-mono text-clifton-600">Rs. 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-stone-200 bg-white space-y-2">
+      <div id="checkoutErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></div>
+      <button id="sendWhatsappOrderBtn" type="button" class="btn-magnetic w-full h-12 rounded-xl bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span data-i18n="sendOrderWaBtn">Send Order on WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Original Menu Card Lightbox Modal -->
+  <div id="menuCardModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="relative max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+      <div class="p-3.5 bg-obsidian text-white flex items-center justify-between">
+        <span class="font-display font-bold text-sm" data-i18n="menuCardModalTitle">CAFEE CLIFTON — Official Menu Card</span>
+        <button id="closeMenuCardModalBtn" type="button" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center" aria-label="Close Menu Card">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="max-h-[78vh] overflow-y-auto bg-stone-900">
+        <img src="assets/images/menu-card.jpg" alt="Cafee Clifton Official Menu Card" class="w-full h-auto block" />
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Order Preview Modal -->
+  <div id="orderPreviewModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-stone-200">
+      <div class="bg-whatsapp-600 text-white p-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+            <i data-lucide="check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 data-i18n="previewTitle" class="font-display font-extrabold text-base">Order Ready for WhatsApp!</h3>
+            <p data-i18n="previewSubtitle" class="text-xs text-green-100">Review your formatted ticket & tap below to send</p>
+          </div>
+        </div>
+        <button id="closePreviewModalBtn" type="button" class="w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center" aria-label="Close Preview">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <pre id="waMessagePreviewText" class="bg-stone-100 border border-stone-200 rounded-2xl p-4 text-xs sm:text-sm text-stone-800 whitespace-pre-wrap font-sans max-h-64 overflow-y-auto leading-relaxed"></pre>
+
+        <div class="flex flex-col gap-2.5">
+          <a id="confirmOpenWhatsappLink" href="https://wa.me/923016376555" target="_blank" rel="noopener noreferrer" class="btn-magnetic w-full h-12 rounded-xl bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span data-i18n="openWaSendBtn">Open WhatsApp & Send Order</span>
+          </a>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="copyWaMessageBtn" type="button" class="h-10 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span data-i18n="copyMsgBtn">Copy Message</span>
+            </button>
+            <button id="clearAfterOrderBtn" type="button" class="h-10 rounded-xl bg-clifton-50 hover:bg-clifton-100 text-clifton-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span data-i18n="newOrderBtn">Start New Order</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Kitchen Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-stone-200">
+      <div class="p-5 bg-obsidian text-white flex items-center justify-between">
+        <div>
+          <h3 data-i18n="settingsTitle" class="font-display font-extrabold text-base">Kitchen Settings (WhatsApp & Maps)</h3>
+          <p data-i18n="settingsSubtitle" class="text-xs text-stone-300 mt-0.5">Update your live WhatsApp number & Google Maps pin</p>
+        </div>
+        <button id="closeSettingsModalBtn" type="button" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Close Settings">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="p-5 space-y-3.5 text-sm">
+        <div>
+          <label for="cfgBrandName" data-i18n="cfgNameLabel" class="block text-xs font-bold text-stone-700 mb-1">Kitchen / Restaurant Name</label>
+          <input id="cfgBrandName" type="text" required class="w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
+        </div>
+        <div>
+          <label for="cfgWhatsapp" data-i18n="cfgWaLabel" class="block text-xs font-bold text-stone-700 mb-1">WhatsApp Number (e.g. 923016376555)</label>
+          <input id="cfgWhatsapp" type="tel" required class="ltr-nums font-mono w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
+        </div>
+        <div>
+          <label for="cfgAddress" data-i18n="cfgAddressLabel" class="block text-xs font-bold text-stone-700 mb-1">Full Branch Address</label>
+          <input id="cfgAddress" type="text" required class="w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="cfgLat" class="block text-xs font-bold text-stone-700 mb-1">Latitude</label>
+            <input id="cfgLat" type="number" step="any" required class="ltr-nums font-mono w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="cfgLng" class="block text-xs font-bold text-stone-700 mb-1">Longitude</label>
+            <input id="cfgLng" type="number" step="any" required class="ltr-nums font-mono w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
+          </div>
+        </div>
+
+
+        <div class="pt-2 flex items-center gap-2">
+          <button type="submit" class="btn-magnetic flex-1 h-11 rounded-xl bg-clifton-500 hover:bg-clifton-600 text-white font-bold text-sm" data-i18n="saveSettingsBtn">Save Changes</button>
+          <button id="resetSettingsBtn" type="button" class="h-11 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition-colors" data-i18n="resetSettingsBtn">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastEl" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-obsidian text-white text-xs sm:text-sm font-bold shadow-2xl border border-clifton-500/40 hidden"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_CONFIG = {
+        brandNameEn: 'CAFEE CLIFTON',
+        brandNameUr: 'CAFEE CLIFTON (کیفے کلفٹن)',
+        whatsappNumber: '923016376555',
+        addressEn: 'Shop No. G-220, Raja Center, Gulberg II, Lahore',
+        addressUr: 'شاپ نمبر G-220، راجہ سینٹر، گلبرگ II، لاہور',
+        lat: 31.5200,
+        lng: 74.3500,
+        deliveryFee: 100,
+        freeDeliveryMin: 1500
+      };
+
+      const CATEGORIES = [
+        { id: 'all', en: 'All Items', ur: 'تمام مینو' },
+        { id: 'bunkabab', en: 'Bun Kabab', ur: 'بن کباب' },
+        { id: 'kachori', en: 'Kachori & Extras', ur: 'کچوری اور ایکسٹرا' },
+        { id: 'drinks', en: 'Drinks & Water', ur: 'مشروبات' }
+      ];
+
+      const MENU_ITEMS = [
+        {
+          id: 'aloo-bun-kabab',
+          category: 'bunkabab',
+          nameEn: 'Aloo Bun Kabab',
+          nameUr: 'آلو بن کباب',
+          descEn: 'Authentic Karachi-style spiced potato patty with crisp sliced onions & zesty green chutney.',
+          descUr: 'کراچی اسٹائل کرسپی آلو ٹکی، پیاز اور خاص ہری چٹنی کے ساتھ۔',
+          price: 170,
+          badgeEn: 'Classic',
+          badgeUr: 'کلاسک',
+          img: 'assets/images/aloo-bun-kabab.jpg'
+        },
+        {
+          id: 'daal-bun-kabab',
+          category: 'bunkabab',
+          nameEn: 'Daal / Daal Bun Kabab',
+          nameUr: 'دال / دال بن کباب',
+          descEn: 'Traditional spiced lentil patty served piping hot in a toasted bun with onions & chutney.',
+          descUr: 'خوشبودار چنے کی دال کی ٹکی، تازہ بن اور پیاز کے ساتھ۔',
+          price: 200,
+          badgeEn: '',
+          badgeUr: '',
+          img: 'assets/images/daal-bun-kabab.jpg'
+        },
+        {
+          id: 'chicken-daal-bun-kabab',
+          category: 'bunkabab',
+          nameEn: 'Chicken Daal Bun Kabab',
+          nameUr: 'چکن دال بن کباب',
+          descEn: 'Tender shredded chicken & lentil shami patty toasted on the tawa with signature chutney.',
+          descUr: 'ریشہ دار چکن اور دال کا لذیذ کباب، ہری چٹنی اور پیاز کے ساتھ۔',
+          price: 200,
+          badgeEn: 'Bestseller',
+          badgeUr: 'سب سے مقبول',
+          img: 'assets/images/chicken-daal-bun-kabab.jpg'
+        },
+        {
+          id: 'beef-daal-bun-kabab',
+          category: 'bunkabab',
+          nameEn: 'Beef Daal Bun Kabab',
+          nameUr: 'بیف دال بن کباب',
+          descEn: 'Our signature Karachi beef & daal bun kabab packed with smoky spice and house chutney.',
+          descUr: 'اصلی کراچی اسٹائل بیف شامی بن کباب، مصالحہ دار چٹنی کے ساتھ۔',
+          price: 220,
+          badgeEn: 'Signature',
+          badgeUr: 'اسپیشل',
+          img: 'assets/images/beef-daal-bun-kabab.jpg'
+        },
+        {
+          id: 'tarkari-kachori',
+          category: 'kachori',
+          nameEn: 'Daal / Aloo Tarkari Kachori',
+          nameUr: 'دال / آلو ترکاری کچوری (فی پیس)',
+          descEn: 'Flaky golden kachori served with spiced Karachi aloo tarkari & tangy pickle (per piece).',
+          descUr: 'خستہ گرم کچوری، مصالحہ دار آلو ترکاری اور اچار کے ساتھ۔',
+          price: 50,
+          badgeEn: 'Per Piece',
+          badgeUr: 'فی پیس',
+          img: 'assets/images/tarkari-kachori.jpg'
+        },
+        {
+          id: 'extra-bun',
+          category: 'kachori',
+          nameEn: 'Extra Bun',
+          nameUr: 'ایکسٹرا بن',
+          descEn: 'Soft, lightly toasted fresh extra bun straight off the griddle.',
+          descUr: 'تازہ نرم سیکا ہوا اضافی بن۔',
+          price: 50,
+          badgeEn: '',
+          badgeUr: '',
+          img: 'assets/images/extra-bun.jpg'
+        },
+        {
+          id: 'drink',
+          category: 'drinks',
+          nameEn: 'Drink (Chilled Soft Drink)',
+          nameUr: 'کولڈ ڈرنک (7Up / سافٹ ڈرنک)',
+          descEn: 'Ice-cold refreshing soft drink to pair with your bun kabab.',
+          descUr: 'ٹھنڈی ریفریشنگ کولڈ ڈرنک۔',
+          price: 60,
+          badgeEn: '',
+          badgeUr: '',
+          img: 'assets/images/drink-7up.jpg'
+        },
+        {
+          id: 'mineral-water',
+          category: 'drinks',
+          nameEn: 'Mineral Water',
+          nameUr: 'منرل واٹر',
+          descEn: 'Chilled sealed mineral water bottle.',
+          descUr: 'ٹھنڈی منرل واٹر بوتل۔',
+          price: 60,
+          badgeEn: '',
+          badgeUr: '',
+          img: 'assets/images/mineral-water.jpg'
+        }
+      ];
+
+      const I18N = {
+        en: {
+          brandTagline: 'The Authentic Taste of Karachi now in Lahore',
+          navModes: 'Order Mode',
+          navMenu: 'Menu',
+          navLocation: 'Google Maps',
+          cartBtn: 'Order Bag',
+          heroBadge: 'LIVE WHATSAPP ORDERING • RAJA CENTER, GULBERG II LAHORE',
+          heroSubtitle: 'Enter your Table or Token number for Dine-In, pick a time for Takeaway, or drop your address for Home Delivery — your order lands straight on Cafee Clifton\'s WhatsApp in one tap.',
+          heroPrimaryCta: 'Start Your Order',
+          heroWhatsappCta: 'Direct WhatsApp',
+          heroMapsCta: 'Google Maps',
+          statStarting: 'Bun Kabab From',
+          statModes: 'Dine • Pickup • Delivery',
+          statWa: 'WhatsApp Dispatch',
+          stepOneLabel: 'Step 01 — Order Dispatch',
+          modeHeading: 'Choose How You\'re Ordering',
+          modeDineInTitle: 'Dine-In',
+          modeDineInDesc: 'Enter your Table # or Token # and fire the order straight to kitchen WhatsApp.',
+          modeTakeawayTitle: 'Takeaway',
+          modeTakeawayDesc: 'Pick your arrival time — we\'ll pack it fresh and hot via WhatsApp order.',
+          modeDeliveryTitle: 'Home Delivery',
+          modeDeliveryDesc: 'Delivered via Bykea — add your Lahore address & optional Google Maps pin.',
+          menuEyebrow: 'Step 02 — Authentic Menu',
+          menuHeading: 'Karachi Style Bun Kabab & More',
+          viewMenuCardBtn: 'Original Menu Card',
+          menuCardModalTitle: 'CAFEE CLIFTON — Official Menu Card',
+          searchPlaceholder: 'Search bun kabab, kachori, drinks...',
+          noResults: 'No dishes matched your search.',
+          locBadge: 'Google Maps Connected',
+          locHeading: 'Find Cafee Clifton',
+          locDesc: 'Visit us at Raja Center, Gulberg II, Lahore for sizzling Dine-In or fast Takeaway, or tap WhatsApp to order directly to your table or doorstep.',
+          addressLabel: 'Branch Address',
+          whatsappLabel: 'WhatsApp Order Line',
+          getDirectionsBtn: 'Get Directions',
+          chatWhatsappBtn: 'WhatsApp Chat',
+          copyAddressBtn: 'Copy Branch Address',
+          openInGoogleMaps: 'Open in Google Maps',
+          footerSettings: 'WhatsApp / Map Settings',
+          itemsWord: 'items',
+          proceedOrderBtn: 'Checkout on WhatsApp',
+          floatingWaText: 'WhatsApp',
+          drawerTitle: 'Your Order',
+          subtotalLabel: 'Subtotal',
+          deliveryFeeLabel: 'Delivery',
+          grandTotalLabel: 'Grand Total',
+          sendOrderWaBtn: 'Send Order on WhatsApp',
+          previewTitle: 'Order Ready for WhatsApp!',
+          previewSubtitle: 'Review your formatted ticket & tap below to send',
+          openWaSendBtn: 'Open WhatsApp & Send Order',
+          copyMsgBtn: 'Copy Message',
+          newOrderBtn: 'Start New Order',
+          settingsTitle: 'Kitchen Settings (WhatsApp & Maps)',
+          settingsSubtitle: 'Update your live WhatsApp number & Google Maps pin',
+          cfgNameLabel: 'Kitchen / Restaurant Name',
+          cfgWaLabel: 'WhatsApp Number (e.g. 923016376555)',
+          cfgAddressLabel: 'Full Branch Address',
+          cfgFeeLabel: 'Home Delivery Fee (Rs.)',
+          saveSettingsBtn: 'Save Changes',
+          resetSettingsBtn: 'Reset',
+          addBtn: 'Add',
+          emptyCartTitle: 'Your order bag is empty',
+          emptyCartDesc: 'Add dishes from the menu to place an order.',
+          freeText: 'FREE',
+          dineinBadge: 'Dine-In (Table / Token #)',
+          takeawayBadge: 'Takeaway (Pickup)',
+          deliveryBadge: 'Home Delivery',
+          modeShort: { dinein: 'Dine-In', takeaway: 'Takeaway', delivery: 'Delivery' }
+        },
+        ur: {
+          brandTagline: 'کراچی کا اصلی ذائقہ اب لاہور میں',
+          navModes: 'آرڈر کا طریقہ',
+          navMenu: 'مینو',
+          navLocation: 'گوگل میپس',
+          cartBtn: 'آرڈر بیگ',
+          heroBadge: 'لائیو واٹس ایپ آرڈر • راجہ سینٹر، گلبرگ II لاہور',
+          heroSubtitle: 'ڈائن ان (ٹیبل یا ٹوکن نمبر)، ٹیک اوے یا ہوم ڈلیوری — اپنا آپشن چنیں اور ایک کلک میں آرڈر سیدھا کیفے کلفٹن کے واٹس ایپ پر بھیج دیں۔',
+          heroPrimaryCta: 'ابھی آرڈر کریں',
+          heroWhatsappCta: 'ڈائریکٹ واٹس ایپ',
+          heroMapsCta: 'گوگل میپس',
+          statStarting: 'بن کباب شروعات',
+          statModes: 'ڈائن ان • ٹیک اوے • ڈلیوری',
+          statWa: 'فوری واٹس ایپ آرڈر',
+          stepOneLabel: 'مرحلہ 01 — آرڈر موڈ',
+          modeHeading: 'آرڈر کا طریقہ منتخب کریں',
+          modeDineInTitle: 'ڈائن ان (Dine-In)',
+          modeDineInDesc: 'ٹیبل نمبر یا ٹوکن نمبر درج کریں اور آرڈر سیدھا کچن واٹس ایپ پر بھیجیں۔',
+          modeTakeawayTitle: 'ٹیک اوے (Takeaway)',
+          modeTakeawayDesc: 'پک اپ ٹائم منتخب کریں، آرڈر واٹس ایپ پر جائے گا اور تیار ملے گا۔',
+          modeDeliveryTitle: 'ہوم ڈلیوری (Delivery)',
+          modeDeliveryDesc: 'بائیکیا (Bykea) کے ذریعے ڈلیوری — اپنا پتہ اور گوگل میپس پن درج کریں۔',
+          menuEyebrow: 'مرحلہ 02 — اصل مینو',
+          menuHeading: 'کراچی اسٹائل بن کباب مینو',
+          viewMenuCardBtn: 'اصل مینو کارڈ',
+          menuCardModalTitle: 'CAFEE CLIFTON — اصل مینو کارڈ',
+          searchPlaceholder: 'ڈش تلاش کریں (آلو، دال، چکن، بیف، کچوری)...',
+          noResults: 'اس تلاش کے مطابق کوئی آئٹم نہیں ملا۔',
+          locBadge: 'گوگل میپس سے منسلک',
+          locHeading: 'کیفے کلفٹن تشریف لائیں',
+          locDesc: 'راجہ سینٹر، گلبرگ II لاہور میں ڈائن ان یا ٹیک اوے کے لیے نیچے گوگل میپس پر کلک کریں یا واٹس ایپ پر آرڈر بھیجیں۔',
+          addressLabel: 'پتہ',
+          whatsappLabel: 'واٹس ایپ اور کال نمبر',
+          getDirectionsBtn: 'گوگل میپس ڈائریکشن',
+          chatWhatsappBtn: 'واٹس ایپ چیٹ',
+          copyAddressBtn: 'پتہ کاپی کریں',
+          openInGoogleMaps: 'گوگل میپس میں کھولیں',
+          footerSettings: 'واٹس ایپ / میپس سیٹنگز',
+          itemsWord: 'آئٹمز',
+          proceedOrderBtn: 'واٹس ایپ پر آرڈر کریں',
+          floatingWaText: 'واٹس ایپ',
+          drawerTitle: 'آپ کا آرڈر',
+          subtotalLabel: 'سب ٹوٹل',
+          deliveryFeeLabel: 'ڈلیوری',
+          grandTotalLabel: 'کل رقم',
+          sendOrderWaBtn: 'واٹس ایپ پر آرڈر بھیجیں',
+          previewTitle: 'آرڈر واٹس ایپ کے لیے تیار ہے!',
+          previewSubtitle: 'میسج چیک کریں اور واٹس ایپ پر بھیج دیں',
+          openWaSendBtn: 'واٹس ایپ کھولیں اور بھیجیں',
+          copyMsgBtn: 'میسج کاپی کریں',
+          newOrderBtn: 'نیا آرڈر شروع کریں',
+          settingsTitle: 'کچن سیٹنگز (واٹس ایپ اور میپس)',
+          settingsSubtitle: 'اپنا واٹس ایپ نمبر اور لوکیشن تبدیل کریں',
+          cfgNameLabel: 'کچن / ریسٹورنٹ کا نام',
+          cfgWaLabel: 'واٹس ایپ نمبر (مثلاً 923016376555)',
+          cfgAddressLabel: 'مکمل پتہ',
+          cfgFeeLabel: 'ہوم ڈلیوری چارجز (Rs.)',
+          saveSettingsBtn: 'محفوظ کریں',
+          resetSettingsBtn: 'ڈیفالٹ',
+          addBtn: 'شامل کریں',
+          emptyCartTitle: 'آپ کا آرڈر بیگ خالی ہے',
+          emptyCartDesc: 'مینو سے اپنی پسندیدہ ڈشز منتخب کریں۔',
+          freeText: 'فری',
+          dineinBadge: 'ڈائن ان (ٹیبل / ٹوکن)',
+          takeawayBadge: 'ٹیک اوے (پک اپ)',
+          deliveryBadge: 'ہوم ڈلیوری',
+          modeShort: { dinein: 'ڈائن ان', takeaway: 'ٹیک اوے', delivery: 'ہوم ڈلیوری' }
+        }
+      };
+
+      const state = {
+        lang: 'en', // English default as requested
+        mode: 'dinein',
+        category: 'all',
+        search: '',
+        cart: {},
+        form: {
+          dineInIdType: 'table',
+          dineInNumber: '',
+          customerName: '',
+          customerPhone: '',
+          pickupTime: '15',
+          deliveryAddress: '',
+          deliveryLandmark: '',
+          deliveryMapsLink: '',
+          notes: ''
+        },
+        config: loadConfig(),
+        lastWaMessage: ''
+      };
+
+      let leafletMap = null;
+      let leafletMarker = null;
+      let toastTimer = null;
+
+      function loadConfig() {
+        try {
+          const saved = localStorage.getItem('cafee_clifton_cfg_v2');
+          if (saved) return Object.assign({}, DEFAULT_CONFIG, JSON.parse(saved));
+        } catch (e) { /* ignore */ }
+        return Object.assign({}, DEFAULT_CONFIG);
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem('cafee_clifton_cfg_v2', JSON.stringify(state.config));
+        } catch (e) { /* ignore */ }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastEl');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function formatRs(n) {
+        return 'Rs. ' + Number(n || 0).toLocaleString('en-PK');
+      }
+
+      function getCleanPhone() {
+        return String(state.config.whatsappNumber || '923016376555').replace(/[^\d]/g, '');
+      }
+
+      function getBrandName() {
+        return state.lang === 'ur' ? state.config.brandNameUr : state.config.brandNameEn;
+      }
+
+      function getAddress() {
+        return state.lang === 'ur' ? state.config.addressUr : state.config.addressEn;
+      }
+
+      function escapeAttr(val) {
+        return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function getCartStats() {
+        let count = 0;
+        let subtotal = 0;
+        const lines = [];
+        for (const item of MENU_ITEMS) {
+          const qty = state.cart[item.id] || 0;
+          if (qty > 0) {
+            count += qty;
+            const lineTotal = qty * item.price;
+            subtotal += lineTotal;
+            lines.push({ item, qty, lineTotal });
+          }
+        }
+        return { count, subtotal, deliveryFee: 0, total: subtotal, lines };
+      }
+
+      function applyLanguageAndConfig() {
+        const t = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === 'ur' ? 'rtl' : 'ltr';
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key === 'heroTitle') {
+            if (state.lang === 'en') {
+              el.innerHTML = 'Karachi\'s Iconic <span class="text-transparent bg-clip-text bg-gradient-to-r from-clifton-400 via-amberfire to-clifton-500">Bun Kabab</span>, Now Sizzling in Lahore.';
+            } else {
+              el.innerHTML = 'کراچی کا اصلی <span class="text-transparent bg-clip-text bg-gradient-to-r from-clifton-400 via-amberfire to-clifton-500">بن کباب</span> اب لاہور میں — ڈائریکٹ واٹس ایپ پر آرڈر کریں';
+            }
+            return;
+          }
+          if (t[key]) el.textContent = t[key];
+        });
+
+        document.getElementById('langToggleBtn').textContent = state.lang === 'en' ? 'اردو' : 'EN';
+        document.getElementById('menuSearchInput').placeholder = t.searchPlaceholder;
+        document.getElementById('navBrandName').textContent = getBrandName();
+        document.getElementById('branchAddressText').textContent = getAddress();
+
+        const phoneClean = getCleanPhone();
+        const displayPhone = phoneClean.startsWith('92') && phoneClean.length === 12
+          ? '0' + phoneClean.slice(2, 5) + '-' + phoneClean.slice(5)
+          : '+' + phoneClean;
+        document.getElementById('branchPhoneText').textContent = displayPhone;
+
+        const greeting = encodeURIComponent(
+          state.lang === 'en'
+            ? `Hi ${getBrandName()}! I would like to place an order.`
+            : `السلام علیکم ${getBrandName()}! مجھے آرڈر کرنا ہے۔`
+        );
+        const waBaseUrl = `https://wa.me/${phoneClean}?text=${greeting}`;
+        document.getElementById('heroWhatsappBtn').href = waBaseUrl;
+        document.getElementById('locationWhatsappBtn').href = waBaseUrl;
+        document.getElementById('floatingWhatsappBtn').href = waBaseUrl;
+
+        const lat = Number(state.config.lat) || DEFAULT_CONFIG.lat;
+        const lng = Number(state.config.lng) || DEFAULT_CONFIG.lng;
+        const mapQuery = encodeURIComponent(`${state.config.brandNameEn} ${state.config.addressEn}`);
+        document.getElementById('googleMapsDirBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+        document.getElementById('openGoogleMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+        document.getElementById('footerBrandText').textContent = `© 2026 ${getBrandName()} — ${getAddress()}`;
+
+        updateMapMarker(lat, lng);
+        renderModeSelector();
+        renderCategories();
+        renderMenu();
+        renderCartUI();
+      }
+
+      function renderModeSelector() {
+        const t = I18N[state.lang];
+        const badgeText = state.mode === 'dinein'
+          ? t.dineinBadge
+          : state.mode === 'takeaway'
+            ? t.takeawayBadge
+            : t.deliveryBadge;
+
+        document.getElementById('activeModeBadgeText').textContent = badgeText;
+        document.getElementById('drawerModeSubtitle').textContent = badgeText;
+
+        document.querySelectorAll('[data-mode]').forEach((btn) => {
+          const isSelected = btn.getAttribute('data-mode') === state.mode;
+          btn.setAttribute('aria-selected', String(isSelected));
+          const iconBox = btn.querySelector('div');
+          if (isSelected) {
+            btn.classList.remove('border-stone-200', 'bg-white');
+            btn.classList.add('border-clifton-500', 'bg-clifton-50/70', 'shadow-md');
+            iconBox.classList.remove('bg-stone-100', 'text-stone-700');
+            iconBox.classList.add('bg-clifton-500', 'text-white', 'shadow-md');
+          } else {
+            btn.classList.add('border-stone-200', 'bg-white');
+            btn.classList.remove('border-clifton-500', 'bg-clifton-50/70', 'shadow-md');
+            iconBox.classList.add('bg-stone-100', 'text-stone-700');
+            iconBox.classList.remove('bg-clifton-500', 'text-white', 'shadow-md');
+          }
+        });
+
+        document.querySelectorAll('[data-drawer-mode]').forEach((btn) => {
+          const m = btn.getAttribute('data-drawer-mode');
+          btn.textContent = t.modeShort[m];
+          if (m === state.mode) {
+            btn.classList.add('bg-clifton-500', 'text-white', 'shadow-xs');
+            btn.classList.remove('text-stone-600');
+          } else {
+            btn.classList.remove('bg-clifton-500', 'text-white', 'shadow-xs');
+            btn.classList.add('text-stone-600');
+          }
+        });
+
+        renderQuickModeFields();
+        renderDrawerCheckoutForm();
+      }
+
+      function renderQuickModeFields() {
+        const container = document.getElementById('quickModeFields');
+        const ur = state.lang === 'ur';
+
+        if (state.mode === 'dinein') {
+          const isTable = state.form.dineInIdType === 'table';
+          container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+              <div class="md:col-span-4">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5">${ur ? 'نمبر کی قسم' : 'Identifier Type'}</label>
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-white border border-stone-200">
+                  <button type="button" data-idtype="table" class="h-9 rounded-lg text-xs font-bold transition-colors ${isTable ? 'bg-obsidian text-white shadow-xs' : 'text-stone-600 hover:bg-stone-100'}">
+                    ${ur ? 'ٹیبل نمبر' : 'Table No.'}
+                  </button>
+                  <button type="button" data-idtype="token" class="h-9 rounded-lg text-xs font-bold transition-colors ${!isTable ? 'bg-obsidian text-white shadow-xs' : 'text-stone-600 hover:bg-stone-100'}">
+                    ${ur ? 'ٹوکن نمبر' : 'Token No.'}
+                  </button>
+                </div>
+              </div>
+              <div class="md:col-span-4">
+                <label for="quickDineInInput" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5">
+                  ${isTable ? (ur ? 'ٹیبل نمبر درج کریں *' : 'Enter Table Number *') : (ur ? 'ٹوکن نمبر درج کریں *' : 'Enter Token Number *')}
+                </label>
+                <input id="quickDineInInput" data-field="dineInNumber" type="text" value="${escapeAttr(state.form.dineInNumber)}" placeholder="${isTable ? 'e.g. Table 05' : 'e.g. Token T-14'}" class="w-full h-11 px-3.5 rounded-xl bg-white border border-stone-300 text-sm font-bold focus:outline-none focus:border-clifton-500 focus:ring-2 focus:ring-clifton-500/20" />
+              </div>
+              <div class="md:col-span-4">
+                <label for="quickDineInName" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5">${ur ? 'آپ کا نام (اختیاری)' : 'Your Name (Optional)'}</label>
+                <input id="quickDineInName" data-field="customerName" type="text" value="${escapeAttr(state.form.customerName)}" placeholder="${ur ? 'اپنا نام لکھیں' : 'Enter your name'}" class="w-full h-11 px-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500 focus:ring-2 focus:ring-clifton-500/20" />
+              </div>
+            </div>
+          `;
+        } else if (state.mode === 'takeaway') {
+          container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+              <div class="md:col-span-4">
+                <label for="quickTaName" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5">${ur ? 'آپ کا نام *' : 'Your Name *'}</label>
+                <input id="quickTaName" data-field="customerName" type="text" value="${escapeAttr(state.form.customerName)}" placeholder="${ur ? 'اپنا نام درج کریں' : 'Enter full name'}" class="w-full h-11 px-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+              </div>
+              <div class="md:col-span-4">
+                <label for="quickTaPhone" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5">${ur ? 'فون نمبر' : 'Phone Number'}</label>
+                <input id="quickTaPhone" data-field="customerPhone" type="tel" value="${escapeAttr(state.form.customerPhone)}" placeholder="03XX-XXXXXXX" class="ltr-nums font-mono w-full h-11 px-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+              </div>
+              <div class="md:col-span-4">
+                <label for="quickTaTime" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5">${ur ? 'پک اپ ٹائم' : 'Pickup Time'}</label>
+                <select id="quickTaTime" data-field="pickupTime" class="w-full h-11 px-3 rounded-xl bg-white border border-stone-300 text-sm font-bold focus:outline-none focus:border-clifton-500">
+                  <option value="ASAP" ${state.form.pickupTime === 'ASAP' ? 'selected' : ''}>${ur ? 'فوری (ASAP)' : 'As Soon As Possible'}</option>
+                  <option value="15" ${state.form.pickupTime === '15' ? 'selected' : ''}>${ur ? '15 منٹ بعد' : 'In 15 minutes'}</option>
+                  <option value="30" ${state.form.pickupTime === '30' ? 'selected' : ''}>${ur ? '30 منٹ بعد' : 'In 30 minutes'}</option>
+                  <option value="45" ${state.form.pickupTime === '45' ? 'selected' : ''}>${ur ? '45 منٹ بعد' : 'In 45 minutes'}</option>
+                </select>
+              </div>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+              <div class="md:col-span-3">
+                <label for="quickDelName" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5">${ur ? 'آپ کا نام *' : 'Your Name *'}</label>
+                <input id="quickDelName" data-field="customerName" type="text" value="${escapeAttr(state.form.customerName)}" placeholder="${ur ? 'اپنا نام' : 'Full name'}" class="w-full h-11 px-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+              </div>
+              <div class="md:col-span-3">
+                <label for="quickDelPhone" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5">${ur ? 'موبائل نمبر *' : 'Mobile Number *'}</label>
+                <input id="quickDelPhone" data-field="customerPhone" type="tel" value="${escapeAttr(state.form.customerPhone)}" placeholder="03XX-XXXXXXX" class="ltr-nums font-mono w-full h-11 px-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+              </div>
+              <div class="md:col-span-6">
+                <label for="quickDelAddr" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5">${ur ? 'مکمل ہوم ڈلیوری پتہ *' : 'Full Delivery Address *'}</label>
+                <input id="quickDelAddr" data-field="deliveryAddress" type="text" value="${escapeAttr(state.form.deliveryAddress)}" placeholder="${ur ? 'مکان/آفس نمبر، گلی، بلاک، لاہور...' : 'House/Office #, Street, Block, Gulberg Lahore...'}" class="w-full h-11 px-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function renderDrawerCheckoutForm() {
+        const container = document.getElementById('drawerCheckoutForm');
+        const ur = state.lang === 'ur';
+
+        if (state.mode === 'dinein') {
+          const isTable = state.form.dineInIdType === 'table';
+          container.innerHTML = `
+            <div class="text-xs font-extrabold uppercase tracking-wider text-espresso">${ur ? 'ڈائن ان تفصیلات' : 'Dine-In Details'}</div>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-white border border-stone-200">
+              <button type="button" data-idtype="table" class="h-9 rounded-lg text-xs font-bold transition-colors ${isTable ? 'bg-obsidian text-white' : 'text-stone-600'}">
+                ${ur ? 'ٹیبل نمبر' : 'Table No.'}
+              </button>
+              <button type="button" data-idtype="token" class="h-9 rounded-lg text-xs font-bold transition-colors ${!isTable ? 'bg-obsidian text-white' : 'text-stone-600'}">
+                ${ur ? 'ٹوکن نمبر' : 'Token No.'}
+              </button>
+            </div>
+            <div>
+              <label for="drawerDineInNum" class="block text-xs font-bold text-stone-700 mb-1">${isTable ? (ur ? 'ٹیبل نمبر *' : 'Table Number *') : (ur ? 'ٹوکن نمبر *' : 'Token Number *')}</label>
+              <input id="drawerDineInNum" data-field="dineInNumber" type="text" value="${escapeAttr(state.form.dineInNumber)}" placeholder="${isTable ? 'e.g. 05' : 'e.g. T-14'}" class="w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm font-bold focus:outline-none focus:border-clifton-500" />
+            </div>
+            <div>
+              <label for="drawerName" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'نام (اختیاری)' : 'Name (Optional)'}</label>
+              <input id="drawerName" data-field="customerName" type="text" value="${escapeAttr(state.form.customerName)}" placeholder="${ur ? 'آپ کا نام' : 'Your name'}" class="w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+            </div>
+            <div>
+              <label for="drawerNotes" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'خاص ہدایت (اختیاری)' : 'Kitchen Note (Optional)'}</label>
+              <input id="drawerNotes" data-field="notes" type="text" value="${escapeAttr(state.form.notes)}" placeholder="${ur ? 'اضافی چٹنی، کم پیاز...' : 'Extra chutney, less onions...'}" class="w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+            </div>
+          `;
+        } else if (state.mode === 'takeaway') {
+          container.innerHTML = `
+            <div class="text-xs font-extrabold uppercase tracking-wider text-espresso">${ur ? 'ٹیک اوے تفصیلات' : 'Takeaway Details'}</div>
+            <div>
+              <label for="drawerTaName" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'آپ کا نام *' : 'Your Name *'}</label>
+              <input id="drawerTaName" data-field="customerName" type="text" value="${escapeAttr(state.form.customerName)}" placeholder="${ur ? 'اپنا نام لکھیں' : 'Enter your name'}" class="w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="drawerTaPhone" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'فون نمبر' : 'Phone'}</label>
+                <input id="drawerTaPhone" data-field="customerPhone" type="tel" value="${escapeAttr(state.form.customerPhone)}" placeholder="03XX-XXXXXXX" class="ltr-nums font-mono w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+              </div>
+              <div>
+                <label for="drawerTaTime" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'پک اپ ٹائم' : 'Pickup Time'}</label>
+                <select id="drawerTaTime" data-field="pickupTime" class="w-full h-10 px-2.5 rounded-xl bg-white border border-stone-300 text-xs font-bold focus:outline-none focus:border-clifton-500">
+                  <option value="ASAP" ${state.form.pickupTime === 'ASAP' ? 'selected' : ''}>${ur ? 'فوری (ASAP)' : 'ASAP'}</option>
+                  <option value="15" ${state.form.pickupTime === '15' ? 'selected' : ''}>${ur ? '15 منٹ' : '15 mins'}</option>
+                  <option value="30" ${state.form.pickupTime === '30' ? 'selected' : ''}>${ur ? '30 منٹ' : '30 mins'}</option>
+                  <option value="45" ${state.form.pickupTime === '45' ? 'selected' : ''}>${ur ? '45 منٹ' : '45 mins'}</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="drawerNotes" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'خاص ہدایت (اختیاری)' : 'Kitchen Note (Optional)'}</label>
+              <input id="drawerNotes" data-field="notes" type="text" value="${escapeAttr(state.form.notes)}" placeholder="${ur ? 'چٹنی الگ پیک کریں...' : 'Pack chutney separately...'}" class="w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="text-xs font-extrabold uppercase tracking-wider text-espresso">${ur ? 'ہوم ڈلیوری تفصیلات' : 'Home Delivery Details'}</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="drawerDelName" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'آپ کا نام *' : 'Your Name *'}</label>
+                <input id="drawerDelName" data-field="customerName" type="text" value="${escapeAttr(state.form.customerName)}" placeholder="${ur ? 'نام' : 'Name'}" class="w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+              </div>
+              <div>
+                <label for="drawerDelPhone" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'موبائل نمبر *' : 'Mobile *'}</label>
+                <input id="drawerDelPhone" data-field="customerPhone" type="tel" value="${escapeAttr(state.form.customerPhone)}" placeholder="03XX-XXXXXXX" class="ltr-nums font-mono w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+              </div>
+            </div>
+            <div>
+              <label for="drawerDelAddr" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'مکمل پتہ *' : 'Full Address *'}</label>
+              <textarea id="drawerDelAddr" data-field="deliveryAddress" rows="2" placeholder="${ur ? 'مکان/آفس نمبر، گلی، بلاک، لاہور...' : 'House/Office #, Street, Block, Lahore...'}" class="w-full p-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500">${escapeAttr(state.form.deliveryAddress)}</textarea>
+            </div>
+            <div>
+              <label for="drawerDelLandmark" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'مشہور جگہ / لینڈ مارک' : 'Nearby Landmark'}</label>
+              <input id="drawerDelLandmark" data-field="deliveryLandmark" type="text" value="${escapeAttr(state.form.deliveryLandmark)}" placeholder="${ur ? 'مثلاً: مین مارکیٹ کے قریب' : 'e.g. Near Main Market'}" class="w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="drawerDelMaps" class="text-xs font-bold text-stone-700">${ur ? 'گوگل میپس پن (اختیاری)' : 'Google Maps Pin (Optional)'}</label>
+                <button type="button" id="detectLocationBtn" class="text-[11px] font-bold text-clifton-600 hover:text-clifton-700 underline">${ur ? 'موجودہ لوکیشن' : 'Use Current GPS'}</button>
+              </div>
+              <input id="drawerDelMaps" data-field="deliveryMapsLink" type="url" value="${escapeAttr(state.form.deliveryMapsLink)}" placeholder="https://maps.google.com/..." class="ltr-nums w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-xs focus:outline-none focus:border-clifton-500" />
+            </div>
+            <div>
+              <label for="drawerNotes" class="block text-xs font-bold text-stone-700 mb-1">${ur ? 'خاص ہدایت (اختیاری)' : 'Delivery Note (Optional)'}</label>
+              <input id="drawerNotes" data-field="notes" type="text" value="${escapeAttr(state.form.notes)}" placeholder="${ur ? 'پہنچ کر کال کر دیں...' : 'Call on arrival...'}" class="w-full h-10 px-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-clifton-500" />
+            </div>
+          `;
+        }
+      }
+
+      function renderCategories() {
+        const container = document.getElementById('categoryTabs');
+        container.innerHTML = CATEGORIES.map((cat) => {
+          const active = state.category === cat.id;
+          return `
+            <button type="button" data-cat="${cat.id}" class="btn-magnetic shrink-0 h-10 px-4 rounded-xl text-xs sm:text-sm font-bold ${active ? 'bg-obsidian text-white shadow-md' : 'bg-white text-stone-700 border border-stone-200 hover:border-clifton-400'}">
+              ${state.lang === 'ur' ? cat.ur : cat.en}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderMenu() {
+        const grid = document.getElementById('menuGrid');
+        const emptyEl = document.getElementById('menuEmptyState');
+        const q = state.search.trim().toLowerCase();
+        const t = I18N[state.lang];
+
+        const filtered = MENU_ITEMS.filter((item) => {
+          const catMatch = state.category === 'all' || item.category === state.category;
+          const searchMatch = !q ||
+            item.nameEn.toLowerCase().includes(q) ||
+            item.nameUr.toLowerCase().includes(q) ||
+            item.descEn.toLowerCase().includes(q) ||
+            item.descUr.toLowerCase().includes(q);
+          return catMatch && searchMatch;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        grid.innerHTML = filtered.map((item) => {
+          const qty = state.cart[item.id] || 0;
+          const name = state.lang === 'ur' ? item.nameUr : item.nameEn;
+          const desc = state.lang === 'ur' ? item.descUr : item.descEn;
+          const badge = state.lang === 'ur' ? item.badgeUr : item.badgeEn;
+
+          return `
+            <article class="menu-card bg-white rounded-3xl border border-stone-200/90 overflow-hidden flex flex-col">
+              <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden">
+                <img src="${item.img}" alt="${escapeAttr(name)}" class="w-full h-full object-cover" loading="lazy" />
+                ${badge ? `<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-obsidian/90 text-amberfire text-[11px] font-extrabold uppercase tracking-wider backdrop-blur-xs">${badge}</span>` : ''}
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-extrabold text-espresso text-base leading-snug">${name}</h3>
+                  <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">${desc}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                  <div class="ltr-nums font-mono text-base font-bold text-clifton-600">${formatRs(item.price)}</div>
+                  ${qty === 0 ? `
+                    <button type="button" data-action="inc" data-id="${item.id}" class="btn-magnetic h-10 px-4 rounded-xl bg-clifton-500 hover:bg-clifton-600 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-sm">
+                      <span>+</span>
+                      <span>${t.addBtn}</span>
+                    </button>
+                  ` : `
+                    <div class="inline-flex items-center gap-2 bg-stone-100 rounded-xl p-1">
+                      <button type="button" data-action="dec" data-id="${item.id}" class="w-8 h-8 rounded-lg bg-white hover:bg-stone-200 text-espresso font-extrabold flex items-center justify-center shadow-2xs" aria-label="Decrease quantity">−</button>
+                      <span class="ltr-nums font-mono min-w-[20px] text-center text-sm font-bold text-espresso">${qty}</span>
+                      <button type="button" data-action="inc" data-id="${item.id}" class="w-8 h-8 rounded-lg bg-clifton-500 hover:bg-clifton-600 text-white font-extrabold flex items-center justify-center shadow-2xs" aria-label="Increase quantity">+</button>
+                    </div>
+                  `}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderCartUI() {
+        const stats = getCartStats();
+        const t = I18N[state.lang];
+
+        document.getElementById('navCartCount').textContent = String(stats.count);
+        document.getElementById('mobileBarCount').textContent = String(stats.count);
+        document.getElementById('mobileBarMode').textContent = t.modeShort[state.mode];
+        document.getElementById('mobileBarTotal').textContent = formatRs(stats.total);
+
+        const mobileBar = document.getElementById('mobileCartBar');
+        if (stats.count > 0) mobileBar.classList.remove('hidden');
+        else mobileBar.classList.add('hidden');
+
+        const listEl = document.getElementById('cartItemsContainer');
+        if (stats.lines.length === 0) {
+          listEl.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-2xl bg-stone-50 border border-dashed border-stone-300">
+              <div class="font-bold text-stone-700 text-sm">${t.emptyCartTitle}</div>
+              <div class="text-xs text-stone-500 mt-1">${t.emptyCartDesc}</div>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = stats.lines.map(({ item, qty, lineTotal }) => {
+            const name = state.lang === 'ur' ? item.nameUr : item.nameEn;
+            return `
+              <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-stone-200">
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-espresso text-sm truncate">${name}</div>
+                  <div class="ltr-nums font-mono text-xs text-clifton-600 font-bold mt-0.5">${formatRs(lineTotal)}</div>
+                </div>
+                <div class="inline-flex items-center gap-1.5 bg-stone-100 rounded-xl p-1 shrink-0">
+                  <button type="button" data-action="dec" data-id="${item.id}" class="w-7 h-7 rounded-lg bg-white text-espresso font-bold flex items-center justify-center">−</button>
+                  <span class="ltr-nums font-mono min-w-[20px] text-center text-xs font-bold">${qty}</span>
+                  <button type="button" data-action="inc" data-id="${item.id}" class="w-7 h-7 rounded-lg bg-clifton-500 text-white font-bold flex items-center justify-center">+</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        document.getElementById('billSubtotal').textContent = formatRs(stats.subtotal);
+        const delRow = document.getElementById('deliveryFeeRow');
+        if (state.mode === 'delivery') {
+          delRow.classList.remove('hidden');
+          document.getElementById('billDeliveryFee').textContent = state.lang === 'ur' ? 'بائیکیا کے ذریعے (Bykea)' : 'Via Bykea';
+        } else {
+          delRow.classList.add('hidden');
+        }
+        document.getElementById('billGrandTotal').textContent = formatRs(stats.total);
+        renderOrderModesCartSummary(stats);
+      }
+
+      function renderOrderModesCartSummary(stats) {
+        const box = document.getElementById('orderModesCartSummary');
+        if (!box) return;
+        const ur = state.lang === 'ur';
+        const t = I18N[state.lang];
+
+        if (stats.lines.length === 0) {
+          const quickPicks = MENU_ITEMS.slice(0, 4);
+          box.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-clifton-600">${ur ? 'آپ کے منتخب کردہ مینو آئٹمز' : 'Your Selected Menu Items'}</div>
+                <p class="text-xs sm:text-sm text-stone-500 mt-0.5">${ur ? 'ابھی کوئی آئٹم شامل نہیں۔ نیچے مینو سے شامل کریں یا فوری کلک کریں:' : 'No items added yet. Pick from the menu below or quick-add here:'}</p>
+              </div>
+              <a href="#menu" class="shrink-0 h-9 px-3.5 rounded-xl bg-espresso hover:bg-charcoal text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto">
+                <span>${ur ? 'مینو دیکھیں ↓' : 'Browse Menu ↓'}</span>
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-stone-100">
+              ${quickPicks.map((item) => `
+                <button type="button" data-action="inc" data-id="${item.id}" class="h-9 px-3 rounded-xl bg-bone hover:bg-clifton-50 border border-stone-200 hover:border-clifton-400 text-xs font-bold text-espresso inline-flex items-center gap-1.5 transition-colors">
+                  <span class="text-clifton-600 font-extrabold">+</span>
+                  <span>${ur ? item.nameUr : item.nameEn}</span>
+                  <span class="ltr-nums font-mono text-[11px] text-stone-500">(${formatRs(item.price)})</span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-whatsapp-500"></span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-espresso">${ur ? 'منتخب کردہ مینو آئٹمز' : 'Selected Menu Items'}</span>
+              <span class="ltr-nums font-mono px-2 py-0.5 rounded-full bg-clifton-50 text-clifton-700 text-xs font-bold border border-clifton-200">${stats.count} ${t.itemsWord}</span>
+            </div>
+            <a href="#menu" class="text-xs font-bold text-clifton-600 hover:text-clifton-700 underline underline-offset-2">${ur ? '+ مزید آئٹمز شامل کریں' : '+ Add More Items'}</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+            ${stats.lines.map(({ item, qty, lineTotal }) => {
+              const name = ur ? item.nameUr : item.nameEn;
+              return `
+                <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-bone border border-stone-200/80">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="${item.img}" alt="${escapeAttr(name)}" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-stone-200" />
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-bold text-espresso truncate">${name}</div>
+                      <div class="ltr-nums font-mono text-xs font-bold text-clifton-600">${formatRs(lineTotal)}</div>
+                    </div>
+                  </div>
+                  <div class="inline-flex items-center gap-1.5 bg-white rounded-lg p-1 border border-stone-200 shrink-0">
+                    <button type="button" data-action="dec" data-id="${item.id}" class="w-7 h-7 rounded-md bg-stone-100 hover:bg-stone-200 text-espresso font-extrabold flex items-center justify-center">−</button>
+                    <span class="ltr-nums font-mono min-w-[18px] text-center text-xs font-bold text-espresso">${qty}</span>
+                    <button type="button" data-action="inc" data-id="${item.id}" class="w-7 h-7 rounded-md bg-clifton-500 hover:bg-clifton-600 text-white font-extrabold flex items-center justify-center">+</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div id="quickCheckoutErrorMsg" class="hidden mb-3 text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-stone-200">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
+              <span class="text-stone-500">${t.subtotalLabel}: <strong class="ltr-nums font-mono text-espresso">${formatRs(stats.subtotal)}</strong></span>
+              ${state.mode === 'delivery' ? `<span class="text-stone-500">${t.deliveryFeeLabel}: <strong class="text-whatsapp-700">${ur ? 'بائیکیا (Bykea)' : 'Via Bykea'}</strong></span>` : ''}
+              <span class="text-espresso font-extrabold">${t.grandTotalLabel}: <strong class="ltr-nums font-mono text-base text-clifton-600">${formatRs(stats.total)}</strong></span>
+            </div>
+            <button type="button" id="quickSendWhatsappBtn" class="btn-magnetic h-11 px-5 rounded-xl bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md">
+              <span>${t.sendOrderWaBtn}</span>
+            </button>
+          </div>
+        `;
+      }
+
+      function updateQty(itemId, delta) {
+        const next = (state.cart[itemId] || 0) + delta;
+        if (next <= 0) delete state.cart[itemId];
+        else state.cart[itemId] = next;
+        renderMenu();
+        renderCartUI();
+
+        if (delta > 0) {
+          const badge = document.getElementById('navCartCount');
+          badge.classList.remove('cart-pop');
+          void badge.offsetWidth;
+          badge.classList.add('cart-pop');
+        }
+      }
+
+      function openCartDrawer() {
+        const drawer = document.getElementById('cartDrawer');
+        const backdrop = document.getElementById('cartDrawerBackdrop');
+        document.getElementById('checkoutErrorMsg').classList.add('hidden');
+        renderDrawerCheckoutForm();
+        renderCartUI();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full', '-translate-x-full'));
+      }
+
+      function closeCartDrawer() {
+        const drawer = document.getElementById('cartDrawer');
+        const backdrop = document.getElementById('cartDrawerBackdrop');
+        drawer.classList.add(state.lang === 'ur' ? '-translate-x-full' : 'translate-x-full');
+        backdrop.classList.add('hidden');
+        setTimeout(() => drawer.classList.add('hidden'), 260);
+      }
+
+      function buildWhatsAppOrderMessage() {
+        const stats = getCartStats();
+        const ur = state.lang === 'ur';
+        const brand = getBrandName();
+        const nowStr = new Date().toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
+
+        let headerMode = '';
+        const detailsLines = [];
+
+        if (state.mode === 'dinein') {
+          headerMode = ur ? '🍽️ ڈائن ان آرڈر (DINE-IN)' : '🍽️ DINE-IN ORDER';
+          const idLabel = state.form.dineInIdType === 'table'
+            ? (ur ? 'ٹیبل نمبر' : 'Table Number')
+            : (ur ? 'ٹوکن نمبر' : 'Token Number');
+          detailsLines.push(`*${idLabel}:* ${state.form.dineInNumber.trim()}`);
+          if (state.form.customerName.trim()) {
+            detailsLines.push(`*${ur ? 'نام' : 'Name'}:* ${state.form.customerName.trim()}`);
+          }
+        } else if (state.mode === 'takeaway') {
+          headerMode = ur ? '🛍️ ٹیک اوے آرڈر (TAKEAWAY)' : '🛍️ TAKEAWAY ORDER';
+          detailsLines.push(`*${ur ? 'نام' : 'Name'}:* ${state.form.customerName.trim()}`);
+          if (state.form.customerPhone.trim()) {
+            detailsLines.push(`*${ur ? 'فون' : 'Phone'}:* ${state.form.customerPhone.trim()}`);
+          }
+          const pickupLabel = state.form.pickupTime === 'ASAP'
+            ? (ur ? 'فوری (ASAP)' : 'ASAP')
+            : (ur ? `${state.form.pickupTime} منٹ بعد` : `In ${state.form.pickupTime} mins`);
+          detailsLines.push(`*${ur ? 'پک اپ ٹائم' : 'Pickup Time'}:* ${pickupLabel}`);
+        } else {
+          headerMode = ur ? '🛵 ہوم ڈلیوری آرڈر (HOME DELIVERY)' : '🛵 HOME DELIVERY ORDER';
+          detailsLines.push(`*${ur ? 'نام' : 'Name'}:* ${state.form.customerName.trim()}`);
+          detailsLines.push(`*${ur ? 'فون' : 'Phone'}:* ${state.form.customerPhone.trim()}`);
+          detailsLines.push(`*${ur ? 'پتہ' : 'Address'}:* ${state.form.deliveryAddress.trim()}`);
+          if (state.form.deliveryLandmark.trim()) {
+            detailsLines.push(`*${ur ? 'لینڈ مارک' : 'Landmark'}:* ${state.form.deliveryLandmark.trim()}`);
+          }
+          if (state.form.deliveryMapsLink.trim()) {
+            detailsLines.push(`*${ur ? 'گوگل میپس پن' : 'Maps Pin'}:* ${state.form.deliveryMapsLink.trim()}`);
+          }
+        }
+
+        if (state.form.notes.trim()) {
+          detailsLines.push(`*${ur ? 'ہدایت' : 'Note'}:* ${state.form.notes.trim()}`);
+        }
+
+        const itemLines = stats.lines.map(({ item, qty, lineTotal }, idx) => {
+          const title = ur ? item.nameUr : item.nameEn;
+          return `${idx + 1}. ${title} × ${qty} = Rs. ${lineTotal.toLocaleString('en-PK')}`;
+        });
+
+        const summaryLines = [
+          `*${ur ? 'سب ٹوٹل' : 'Subtotal'}:* Rs. ${stats.subtotal.toLocaleString('en-PK')}`
+        ];
+        if (state.mode === 'delivery') {
+          summaryLines.push(`*${ur ? 'ڈلیوری' : 'Delivery'}:* ${ur ? 'بائیکیا کے ذریعے (Via Bykea)' : 'Via Bykea'}`);
+        }
+        summaryLines.push(`*${ur ? 'کل رقم' : 'Grand Total'}:* Rs. ${stats.total.toLocaleString('en-PK')}`);
+
+        return [
+          `*${brand}*`,
+          `${headerMode}`,
+          `⏰ ${nowStr}`,
+          '──────────────────',
+          ...detailsLines,
+          '──────────────────',
+          `*${ur ? 'آرڈر آئٹمز' : 'Order Items'}:*`,
+          ...itemLines,
+          '──────────────────',
+          ...summaryLines
+        ].join('\n');
+      }
+
+      function handleCheckoutSubmit(sourceElId) {
+        const errEl = document.getElementById(sourceElId || 'checkoutErrorMsg') || document.getElementById('checkoutErrorMsg');
+        const otherErr = document.getElementById(sourceElId === 'quickCheckoutErrorMsg' ? 'checkoutErrorMsg' : 'quickCheckoutErrorMsg');
+        if (errEl) errEl.classList.add('hidden');
+        if (otherErr) otherErr.classList.add('hidden');
+        const ur = state.lang === 'ur';
+        const stats = getCartStats();
+
+        if (stats.count === 0) {
+          errEl.textContent = ur ? 'براہ کرم پہلے مینو سے کم از کم ایک آئٹم شامل کریں۔' : 'Please add at least one item from the menu first.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (state.mode === 'dinein' && !state.form.dineInNumber.trim()) {
+          errEl.textContent = ur
+            ? (state.form.dineInIdType === 'table' ? 'براہ کرم اپنا ٹیبل نمبر درج کریں۔' : 'براہ کرم اپنا ٹوکن نمبر درج کریں۔')
+            : (state.form.dineInIdType === 'table' ? 'Please enter your Table Number.' : 'Please enter your Token Number.');
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (state.mode === 'takeaway' && !state.form.customerName.trim()) {
+          errEl.textContent = ur ? 'براہ کرم ٹیک اوے کے لیے اپنا نام درج کریں۔' : 'Please enter your name for Takeaway.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (state.mode === 'delivery') {
+          if (!state.form.customerName.trim() || !state.form.customerPhone.trim() || !state.form.deliveryAddress.trim()) {
+            errEl.textContent = ur ? 'براہ کرم ہوم ڈلیوری کے لیے نام، موبائل نمبر اور مکمل پتہ درج کریں۔' : 'Please enter Name, Mobile Number, and Full Address for Home Delivery.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+        }
+
+        const msg = buildWhatsAppOrderMessage();
+        state.lastWaMessage = msg;
+        const waUrl = `https://wa.me/${getCleanPhone()}?text=${encodeURIComponent(msg)}`;
+
+        document.getElementById('waMessagePreviewText').textContent = msg;
+        document.getElementById('confirmOpenWhatsappLink').href = waUrl;
+
+        closeCartDrawer();
+        const modal = document.getElementById('orderPreviewModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        if (typeof confetti === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          confetti({ particleCount: 55, spread: 62, origin: { y: 0.65 }, colors: ['#FF6400', '#FFB020', '#25D366'] });
+        }
+      }
+
+      function copyToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast(state.lang === 'ur' ? 'کاپی کرنے میں مسئلہ آیا' : 'Could not copy');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function initMap() {
+        if (typeof L === 'undefined') return;
+        const lat = Number(state.config.lat) || DEFAULT_CONFIG.lat;
+        const lng = Number(state.config.lng) || DEFAULT_CONFIG.lng;
+
+        leafletMap = L.map('kitchenMap', { scrollWheelZoom: false }).setView([lat, lng], 15);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }).addTo(leafletMap);
+
+        leafletMarker = L.marker([lat, lng]).addTo(leafletMap);
+        leafletMarker.bindPopup(`<b>CAFEE CLIFTON</b><br>Shop G-220, Raja Center, Gulberg II, Lahore`).openPopup();
+      }
+
+      function updateMapMarker(lat, lng) {
+        if (!leafletMap || !leafletMarker) return;
+        leafletMap.setView([lat, lng], 15);
+        leafletMarker.setLatLng([lat, lng]);
+        leafletMarker.setPopupContent(`<b>${getBrandName()}</b><br>${getAddress()}`);
+      }
+
+      function initMotionEffects() {
+        // Scroll Progress Bar
+        const progressEl = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+          const doc = document.documentElement;
+          const scrollable = doc.scrollHeight - doc.clientHeight;
+          const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+          progressEl.style.transform = `scaleX(${ratio})`;
+        }, { passive: true });
+
+        // Scroll Reveals via IntersectionObserver
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          reveals.forEach((el) => io.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      function openSettingsModal() {
+        document.getElementById('cfgBrandName').value = getBrandName();
+        document.getElementById('cfgWhatsapp').value = getCleanPhone();
+        document.getElementById('cfgAddress').value = getAddress();
+        document.getElementById('cfgLat').value = state.config.lat;
+        document.getElementById('cfgLng').value = state.config.lng;
+
+
+        const modal = document.getElementById('settingsModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeSettingsModal() {
+        const modal = document.getElementById('settingsModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function bindEvents() {
+        document.getElementById('langToggleBtn').addEventListener('click', () => {
+          state.lang = state.lang === 'en' ? 'ur' : 'en';
+          applyLanguageAndConfig();
+        });
+
+        document.querySelectorAll('[data-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.mode = btn.getAttribute('data-mode');
+            renderModeSelector();
+            renderCartUI();
+          });
+        });
+
+        document.querySelectorAll('[data-drawer-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.mode = btn.getAttribute('data-drawer-mode');
+            document.getElementById('checkoutErrorMsg').classList.add('hidden');
+            renderModeSelector();
+            renderCartUI();
+          });
+        });
+
+        ['quickModeFields', 'drawerCheckoutForm'].forEach((containerId) => {
+          const el = document.getElementById(containerId);
+          el.addEventListener('click', (e) => {
+            const idBtn = e.target.closest('[data-idtype]');
+            if (idBtn) {
+              state.form.dineInIdType = idBtn.getAttribute('data-idtype');
+              renderQuickModeFields();
+              renderDrawerCheckoutForm();
+              return;
+            }
+            if (e.target.closest('#detectLocationBtn')) {
+              const ur = state.lang === 'ur';
+              if (!navigator.geolocation) {
+                showToast(ur ? 'براؤزر میں GPS دستیاب نہیں، لنک خود پیسٹ کریں۔' : 'GPS unavailable — please paste your Maps link.');
+                return;
+              }
+              showToast(ur ? 'لوکیشن حاصل کی جا رہی ہے...' : 'Fetching GPS location...');
+              navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                  const pin = `https://www.google.com/maps?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+                  state.form.deliveryMapsLink = pin;
+                  const input = document.getElementById('drawerDelMaps');
+                  if (input) input.value = pin;
+                  showToast(ur ? 'گوگل میپس پن شامل کر دیا گیا!' : 'Google Maps pin attached!');
+                },
+                () => showToast(ur ? 'لوکیشن کی اجازت نہیں ملی — لنک دستی پیسٹ کریں۔' : 'Location permission denied — paste Maps link manually.'),
+                { timeout: 8000 }
+              );
+            }
+          });
+
+          ['input', 'change'].forEach((evt) => {
+            el.addEventListener(evt, (e) => {
+              const field = e.target.getAttribute('data-field');
+              if (!field) return;
+              state.form[field] = e.target.value;
+              document.querySelectorAll(`[data-field="${field}"]`).forEach((other) => {
+                if (other !== e.target) other.value = e.target.value;
+              });
+            });
+          });
+        });
+
+        document.getElementById('categoryTabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-cat]');
+          if (!btn) return;
+          state.category = btn.getAttribute('data-cat');
+          renderCategories();
+          renderMenu();
+        });
+
+        document.getElementById('menuSearchInput').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          renderMenu();
+        });
+
+        ['menuGrid', 'cartItemsContainer', 'orderModesCartSummary'].forEach((id) => {
+          document.getElementById(id).addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            updateQty(btn.getAttribute('data-id'), btn.getAttribute('data-action') === 'inc' ? 1 : -1);
+          });
+        });
+
+        document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+        document.getElementById('mobileBarOpenCartBtn').addEventListener('click', openCartDrawer);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+        document.getElementById('cartDrawerBackdrop').addEventListener('click', closeCartDrawer);
+        document.getElementById('sendWhatsappOrderBtn').addEventListener('click', () => handleCheckoutSubmit('checkoutErrorMsg'));
+        document.getElementById('orderModesCartSummary').addEventListener('click', (e) => {
+          if (e.target.closest('#quickSendWhatsappBtn')) {
+            handleCheckoutSubmit('quickCheckoutErrorMsg');
+          }
+        });
+
+        document.getElementById('viewMenuCardBtn').addEventListener('click', () => {
+          const m = document.getElementById('menuCardModal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        });
+        document.getElementById('closeMenuCardModalBtn').addEventListener('click', () => {
+          const m = document.getElementById('menuCardModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+
+        document.getElementById('closePreviewModalBtn').addEventListener('click', () => {
+          const m = document.getElementById('orderPreviewModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.getElementById('copyWaMessageBtn').addEventListener('click', () => {
+          copyToClipboard(state.lastWaMessage, state.lang === 'ur' ? 'آرڈر میسج کاپی ہو گیا!' : 'Order message copied!');
+        });
+        document.getElementById('clearAfterOrderBtn').addEventListener('click', () => {
+          state.cart = {};
+          renderMenu();
+          renderCartUI();
+          const m = document.getElementById('orderPreviewModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+          showToast(state.lang === 'ur' ? 'نیا آرڈر شروع کرنے کے لیے تیار!' : 'Ready for a new order!');
+        });
+
+        document.getElementById('copyAddressBtn').addEventListener('click', () => {
+          copyToClipboard(getAddress(), state.lang === 'ur' ? 'پتہ کاپی ہو گیا!' : 'Address copied!');
+        });
+
+        document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+        document.getElementById('footerSettingsBtn').addEventListener('click', openSettingsModal);
+        document.getElementById('closeSettingsModalBtn').addEventListener('click', closeSettingsModal);
+        document.getElementById('resetSettingsBtn').addEventListener('click', () => {
+          state.config = Object.assign({}, DEFAULT_CONFIG);
+          saveConfig();
+          applyLanguageAndConfig();
+          closeSettingsModal();
+          showToast(state.lang === 'ur' ? 'ڈیفالٹ سیٹنگز بحال کر دی گئیں' : 'Default settings restored');
+        });
+        document.getElementById('settingsForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('cfgBrandName').value.trim();
+          const waVal = document.getElementById('cfgWhatsapp').value.trim().replace(/[^\d]/g, '');
+          const addrVal = document.getElementById('cfgAddress').value.trim();
+          const latVal = parseFloat(document.getElementById('cfgLat').value);
+          const lngVal = parseFloat(document.getElementById('cfgLng').value);
+
+
+          if (state.lang === 'ur') {
+            state.config.brandNameUr = nameVal || DEFAULT_CONFIG.brandNameUr;
+            state.config.addressUr = addrVal || DEFAULT_CONFIG.addressUr;
+          } else {
+            state.config.brandNameEn = nameVal || DEFAULT_CONFIG.brandNameEn;
+            state.config.addressEn = addrVal || DEFAULT_CONFIG.addressEn;
+          }
+          if (waVal) state.config.whatsappNumber = waVal;
+          if (!isNaN(latVal)) state.config.lat = latVal;
+          if (!isNaN(lngVal)) state.config.lng = lngVal;
+
+
+          saveConfig();
+          applyLanguageAndConfig();
+          closeSettingsModal();
+          showToast(state.lang === 'ur' ? 'کچن سیٹنگز محفوظ ہو گئیں!' : 'Kitchen settings saved!');
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        initMap();
+        initMotionEffects();
+        bindEvents();
+        applyLanguageAndConfig();
+      });
+    })();
+  </script>
+</body>
+</html>
