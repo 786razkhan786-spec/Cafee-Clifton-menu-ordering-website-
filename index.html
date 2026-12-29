@@ -4,12 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CAFEE CLIFTON — Authentic Karachi Style Bun Kabab in Lahore</title>
-  <meta name="description" content="CAFEE CLIFTON — Authentic Karachi Style Bun Kabab & Tarkari Kachori in Raja Center, Gulberg II, Lahore. Order Dine-In, Takeaway, or Home Delivery (Via Bykea) directly on WhatsApp." />
-  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
-  <meta property="og:title" content="CAFEE CLIFTON — Authentic Karachi Style Bun Kabab in Lahore" />
-  <meta property="og:description" content="Order Dine-In (Table/Token #), Takeaway, or Home Delivery (Via Bykea) directly on WhatsApp." />
-  <meta property="og:image" content="assets/images/logo.jpg" />
-  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Noto+Sans+Arabic:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
@@ -222,6 +216,12 @@
       z-index: 10 !important;
     }
   </style>
+  <meta name="description" content="CAFEE CLIFTON — Authentic Karachi-Style Bun Kabab &amp; Tarkari Kachori in Gulberg II, Lahore. Order Dine-In, Takeaway, or Home Delivery via Bykea directly on WhatsApp." />
+  <meta property="og:title" content="CAFEE CLIFTON — Authentic Karachi Bun Kabab in Lahore" />
+  <meta property="og:description" content="Shop No. G-220, Raja Center, Gulberg II, Lahore. Order Dine-In, Takeaway, or Delivery via Bykea directly on WhatsApp." />
+  <meta property="og:image" content="assets/images/logo.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
 </head>
 <body class="bg-bone text-espresso antialiased selection:bg-clifton-500 selection:text-white">
 
@@ -255,10 +255,6 @@
       <div class="flex items-center gap-2 shrink-0">
         <button id="langToggleBtn" type="button" class="h-10 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-clifton-500" aria-label="Switch Language">
           اردو
-        </button>
-
-        <button id="openSettingsBtn" type="button" class="h-10 w-10 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-clifton-500" title="Kitchen Settings" aria-label="Kitchen Settings">
-          <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
 
         <button id="openCartBtn" type="button" class="btn-magnetic relative h-10 px-4 rounded-xl bg-clifton-500 hover:bg-clifton-600 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-clifton-500/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
@@ -576,7 +572,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <div id="footerBrandText">© 2026 CAFEE CLIFTON — Shop No. G-220, Raja Center, Gulberg II, Lahore</div>
       <div class="flex items-center gap-4">
-        <button id="footerSettingsBtn" type="button" class="text-stone-300 hover:text-white underline underline-offset-4 font-semibold" data-i18n="footerSettings">WhatsApp / Map Settings</button>
+        <a href="https://wa.me/923016376555" target="_blank" rel="noopener noreferrer" class="text-stone-300 hover:text-white font-semibold ltr-nums">WhatsApp: 0301-6376555</a>
       </div>
     </div>
   </footer>
@@ -707,52 +703,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Owner Kitchen Settings Modal -->
-  <div id="settingsModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-stone-200">
-      <div class="p-5 bg-obsidian text-white flex items-center justify-between">
-        <div>
-          <h3 data-i18n="settingsTitle" class="font-display font-extrabold text-base">Kitchen Settings (WhatsApp & Maps)</h3>
-          <p data-i18n="settingsSubtitle" class="text-xs text-stone-300 mt-0.5">Update your live WhatsApp number & Google Maps pin</p>
-        </div>
-        <button id="closeSettingsModalBtn" type="button" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Close Settings">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form id="settingsForm" class="p-5 space-y-3.5 text-sm">
-        <div>
-          <label for="cfgBrandName" data-i18n="cfgNameLabel" class="block text-xs font-bold text-stone-700 mb-1">Kitchen / Restaurant Name</label>
-          <input id="cfgBrandName" type="text" required class="w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
-        </div>
-        <div>
-          <label for="cfgWhatsapp" data-i18n="cfgWaLabel" class="block text-xs font-bold text-stone-700 mb-1">WhatsApp Number (e.g. 923016376555)</label>
-          <input id="cfgWhatsapp" type="tel" required class="ltr-nums font-mono w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
-        </div>
-        <div>
-          <label for="cfgAddress" data-i18n="cfgAddressLabel" class="block text-xs font-bold text-stone-700 mb-1">Full Branch Address</label>
-          <input id="cfgAddress" type="text" required class="w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="cfgLat" class="block text-xs font-bold text-stone-700 mb-1">Latitude</label>
-            <input id="cfgLat" type="number" step="any" required class="ltr-nums font-mono w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
-          </div>
-          <div>
-            <label for="cfgLng" class="block text-xs font-bold text-stone-700 mb-1">Longitude</label>
-            <input id="cfgLng" type="number" step="any" required class="ltr-nums font-mono w-full h-10 px-3 rounded-xl border border-stone-300 focus:border-clifton-500 focus:outline-none" />
-          </div>
-        </div>
-
-
-        <div class="pt-2 flex items-center gap-2">
-          <button type="submit" class="btn-magnetic flex-1 h-11 rounded-xl bg-clifton-500 hover:bg-clifton-600 text-white font-bold text-sm" data-i18n="saveSettingsBtn">Save Changes</button>
-          <button id="resetSettingsBtn" type="button" class="h-11 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition-colors" data-i18n="resetSettingsBtn">Reset</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -919,7 +869,6 @@
           chatWhatsappBtn: 'WhatsApp Chat',
           copyAddressBtn: 'Copy Branch Address',
           openInGoogleMaps: 'Open in Google Maps',
-          footerSettings: 'WhatsApp / Map Settings',
           itemsWord: 'items',
           proceedOrderBtn: 'Checkout on WhatsApp',
           floatingWaText: 'WhatsApp',
@@ -933,14 +882,6 @@
           openWaSendBtn: 'Open WhatsApp & Send Order',
           copyMsgBtn: 'Copy Message',
           newOrderBtn: 'Start New Order',
-          settingsTitle: 'Kitchen Settings (WhatsApp & Maps)',
-          settingsSubtitle: 'Update your live WhatsApp number & Google Maps pin',
-          cfgNameLabel: 'Kitchen / Restaurant Name',
-          cfgWaLabel: 'WhatsApp Number (e.g. 923016376555)',
-          cfgAddressLabel: 'Full Branch Address',
-          cfgFeeLabel: 'Home Delivery Fee (Rs.)',
-          saveSettingsBtn: 'Save Changes',
-          resetSettingsBtn: 'Reset',
           addBtn: 'Add',
           emptyCartTitle: 'Your order bag is empty',
           emptyCartDesc: 'Add dishes from the menu to place an order.',
@@ -987,7 +928,6 @@
           chatWhatsappBtn: 'واٹس ایپ چیٹ',
           copyAddressBtn: 'پتہ کاپی کریں',
           openInGoogleMaps: 'گوگل میپس میں کھولیں',
-          footerSettings: 'واٹس ایپ / میپس سیٹنگز',
           itemsWord: 'آئٹمز',
           proceedOrderBtn: 'واٹس ایپ پر آرڈر کریں',
           floatingWaText: 'واٹس ایپ',
@@ -1001,14 +941,6 @@
           openWaSendBtn: 'واٹس ایپ کھولیں اور بھیجیں',
           copyMsgBtn: 'میسج کاپی کریں',
           newOrderBtn: 'نیا آرڈر شروع کریں',
-          settingsTitle: 'کچن سیٹنگز (واٹس ایپ اور میپس)',
-          settingsSubtitle: 'اپنا واٹس ایپ نمبر اور لوکیشن تبدیل کریں',
-          cfgNameLabel: 'کچن / ریسٹورنٹ کا نام',
-          cfgWaLabel: 'واٹس ایپ نمبر (مثلاً 923016376555)',
-          cfgAddressLabel: 'مکمل پتہ',
-          cfgFeeLabel: 'ہوم ڈلیوری چارجز (Rs.)',
-          saveSettingsBtn: 'محفوظ کریں',
-          resetSettingsBtn: 'ڈیفالٹ',
           addBtn: 'شامل کریں',
           emptyCartTitle: 'آپ کا آرڈر بیگ خالی ہے',
           emptyCartDesc: 'مینو سے اپنی پسندیدہ ڈشز منتخب کریں۔',
@@ -1037,27 +969,13 @@
           deliveryMapsLink: '',
           notes: ''
         },
-        config: loadConfig(),
+        config: Object.assign({}, DEFAULT_CONFIG),
         lastWaMessage: ''
       };
 
       let leafletMap = null;
       let leafletMarker = null;
       let toastTimer = null;
-
-      function loadConfig() {
-        try {
-          const saved = localStorage.getItem('cafee_clifton_cfg_v2');
-          if (saved) return Object.assign({}, DEFAULT_CONFIG, JSON.parse(saved));
-        } catch (e) { /* ignore */ }
-        return Object.assign({}, DEFAULT_CONFIG);
-      }
-
-      function saveConfig() {
-        try {
-          localStorage.setItem('cafee_clifton_cfg_v2', JSON.stringify(state.config));
-        } catch (e) { /* ignore */ }
-      }
 
       function showToast(msg) {
         const el = document.getElementById('toastEl');
@@ -1797,25 +1715,6 @@
         }
       }
 
-      function openSettingsModal() {
-        document.getElementById('cfgBrandName').value = getBrandName();
-        document.getElementById('cfgWhatsapp').value = getCleanPhone();
-        document.getElementById('cfgAddress').value = getAddress();
-        document.getElementById('cfgLat').value = state.config.lat;
-        document.getElementById('cfgLng').value = state.config.lng;
-
-
-        const modal = document.getElementById('settingsModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeSettingsModal() {
-        const modal = document.getElementById('settingsModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
       function bindEvents() {
         document.getElementById('langToggleBtn').addEventListener('click', () => {
           state.lang = state.lang === 'en' ? 'ur' : 'en';
@@ -1945,43 +1844,6 @@
 
         document.getElementById('copyAddressBtn').addEventListener('click', () => {
           copyToClipboard(getAddress(), state.lang === 'ur' ? 'پتہ کاپی ہو گیا!' : 'Address copied!');
-        });
-
-        document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
-        document.getElementById('footerSettingsBtn').addEventListener('click', openSettingsModal);
-        document.getElementById('closeSettingsModalBtn').addEventListener('click', closeSettingsModal);
-        document.getElementById('resetSettingsBtn').addEventListener('click', () => {
-          state.config = Object.assign({}, DEFAULT_CONFIG);
-          saveConfig();
-          applyLanguageAndConfig();
-          closeSettingsModal();
-          showToast(state.lang === 'ur' ? 'ڈیفالٹ سیٹنگز بحال کر دی گئیں' : 'Default settings restored');
-        });
-        document.getElementById('settingsForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const nameVal = document.getElementById('cfgBrandName').value.trim();
-          const waVal = document.getElementById('cfgWhatsapp').value.trim().replace(/[^\d]/g, '');
-          const addrVal = document.getElementById('cfgAddress').value.trim();
-          const latVal = parseFloat(document.getElementById('cfgLat').value);
-          const lngVal = parseFloat(document.getElementById('cfgLng').value);
-
-
-          if (state.lang === 'ur') {
-            state.config.brandNameUr = nameVal || DEFAULT_CONFIG.brandNameUr;
-            state.config.addressUr = addrVal || DEFAULT_CONFIG.addressUr;
-          } else {
-            state.config.brandNameEn = nameVal || DEFAULT_CONFIG.brandNameEn;
-            state.config.addressEn = addrVal || DEFAULT_CONFIG.addressEn;
-          }
-          if (waVal) state.config.whatsappNumber = waVal;
-          if (!isNaN(latVal)) state.config.lat = latVal;
-          if (!isNaN(lngVal)) state.config.lng = lngVal;
-
-
-          saveConfig();
-          applyLanguageAndConfig();
-          closeSettingsModal();
-          showToast(state.lang === 'ur' ? 'کچن سیٹنگز محفوظ ہو گئیں!' : 'Kitchen settings saved!');
         });
       }
 
